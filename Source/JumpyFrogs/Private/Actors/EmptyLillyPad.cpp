@@ -2,6 +2,8 @@
 
 
 #include "Actors/EmptyLillyPad.h"
+#include "UObject/ConstructorHelpers.h"
+
 
 // Sets default values
 AEmptyLillyPad::AEmptyLillyPad()

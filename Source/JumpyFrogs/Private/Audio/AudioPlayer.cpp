@@ -3,6 +3,7 @@
 
 #include "Audio/AudioPlayer.h"
 #include "Sound/SoundCue.h"
+#include "UObject/ConstructorHelpers.h"
 
 // Sets default values
 AAudioPlayer::AAudioPlayer()

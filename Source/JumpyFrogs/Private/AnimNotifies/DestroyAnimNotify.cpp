@@ -3,6 +3,10 @@
 
 #include "AnimNotifies/DestroyAnimNotify.h"
 #include "Interfaces/FrogInterface.h"
+#include "GameFramework/Actor.h"
+#include "Components/SkeletalMeshComponent.h"
+#include "Animation/AnimSequenceBase.h"
+
 
 void UDestroyAnimNotify::Notify(USkeletalMeshComponent* MeshComp, UAnimSequenceBase* Animation, const FAnimNotifyEventReference& EventReference)
 {

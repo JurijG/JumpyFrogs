@@ -1,6 +1,12 @@
 // Copyright(c) 2011-2026 Jurij Gantar. All Rights Reserved.
 #include "Actors/WizardFrog.h"
-
+#include "UObject/ConstructorHelpers.h"
+//#include "Engine/SkeletalMesh.h"
+#include "Components/StaticMeshComponent.h"
+#include "Engine/StaticMesh.h"
+#include "Animation/AnimInstance.h"
+#include "Animation/AnimMontage.h"
+#include "Components/SkeletalMeshComponent.h"
 //#include "NiagaraComponent.h"
 //#include "NiagaraFunctionLibrary.h"
 //#include "NiagaraSystem.h"

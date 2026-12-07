@@ -9,6 +9,8 @@
 
 
 class UNiagaraComponent;
+class CameraManager;
+
 UCLASS()
 class JUMPYFROGS_API ATeleporter : public AActor, public ITeleporterInterface
 {

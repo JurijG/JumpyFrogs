@@ -14,9 +14,10 @@
 
 
 //class UAnimMontage;
-class ACameraDirector;
+class ACameraManager;
 class AFrog;
 class AEmptySlot;
+class UDataTable;
 //class FVector2D;
 
 UCLASS()
@@ -157,7 +158,7 @@ public:
 #pragma region Camera
 
 	//UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = Gameplay)
-	ACameraDirector* CamDirector;
+	ACameraManager* CamDirector;
 	//UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = JumpyFrogs)
 	bool bIsCameraHome;
 	FVector CamLoc;

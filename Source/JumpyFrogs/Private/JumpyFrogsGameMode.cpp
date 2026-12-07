@@ -4,6 +4,7 @@
 #include "Pawns/PlayerPawn.h"
 #include "Controllers/JumpyFrogsPlayerController.h"
 #include "UI/JumpyFrogsHUD.h"
+#include "UObject/ConstructorHelpers.h"
 
 #include "Actors/Frog.h"
 #include "Actors/WizardFrog.h"
@@ -18,9 +19,14 @@
 
 #include "Interfaces/NiagaraSpawnInterface.h"
 
+#include "Engine/World.h"
 
+#include "Engine/Engine.h"
+
+#include "TimerManager.h"
 #include "Audio/AudioPlayer.h"
 #include "Effects/NiagaraSpawner.h"
+#include "Engine/DataTable.h"
 
 //#include "Actors/TeleportShadowGhost.h"
 

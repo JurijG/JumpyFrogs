@@ -7,6 +7,8 @@
 #include "TeleportShadowGhost.generated.h"
 
 //class UStaticMeshComponent;
+class UMaterialInstanceDynamic;
+
 UCLASS()
 class JUMPYFROGS_API ATeleportShadowGhost : public AActor
 {

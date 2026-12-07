@@ -6,6 +6,10 @@
 #include "GameFramework/Actor.h"
 #include "LilyPad.generated.h"
 
+
+class UMaterial;
+
+
 UCLASS()
 class JUMPYFROGS_API ALilyPad : public AActor
 {

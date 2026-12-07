@@ -6,6 +6,8 @@
 #include "GameFramework/Actor.h"
 #include "LilyPads.generated.h"
 
+class UStaticMeshComponent;
+
 UCLASS()
 class JUMPYFROGS_API ALilyPads : public AActor
 {

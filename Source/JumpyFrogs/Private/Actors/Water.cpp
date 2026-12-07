@@ -4,6 +4,9 @@
 #include "Actors/Water.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Components/BoxComponent.h"
+#include "Engine/StaticMesh.h" 
+#include "Components/StaticMeshComponent.h"
+#include "UObject/ConstructorHelpers.h"
 
 // Sets default values
 AWater::AWater()

@@ -6,8 +6,9 @@
 #include "Components/TeleporterComponent.h"
 //#include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
+#include "Materials/Material.h"
 #include "Materials/MaterialInstance.h"
-
+#include "Materials/MaterialInterface.h"
 #include "Interfaces/GameModeInterface.h"
 
 #include "NiagaraComponent.h"

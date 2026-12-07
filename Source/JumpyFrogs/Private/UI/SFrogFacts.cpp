@@ -3,6 +3,9 @@
 
 #include "UI/SFrogFacts.h"
 //#include "Fonts/SlateFontInfo.h"
+#include "Engine/Engine.h"
+#include "Engine/GameViewportClient.h"
+#include "UnrealClient.h"
 
 #define LOCTEXT_NAMESPACE "FactsLibrary"
 

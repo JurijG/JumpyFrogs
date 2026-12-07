@@ -3,6 +3,8 @@
 
 #include "UI/JumpyFrogsHUD.h"
 #include "Engine/Canvas.h"
+#include "Engine/GameViewportClient.h"
+#include "UObject/ConstructorHelpers.h"
 
 #include "Interfaces/GameModeInterface.h"
 #include "GameInstances/JumpyFrogsGameInstance.h"
@@ -14,6 +16,8 @@
 //#include "UI/FactsWidget.h"
 #include "UI/SFrogFacts.h"
 #include "Engine/Engine.h"
+#include "Engine/Texture2D.h"
+
 
 //#include "../../../../../../../Epic Games/UE_5.3/Engine/Plugins/Editor/ObjectMixer/ObjectMixer/Source/ObjectMixer/Public/Views/List/ObjectMixerEditorList.h"
 //#include "Algo/RandomShuffle.h"
@@ -127,7 +131,7 @@ AJumpyFrogsHUD::AJumpyFrogsHUD()
 		ConstructorHelpers::FObjectFinder<UTexture2D> GreenLayer_Obj;
 		ConstructorHelpers::FObjectFinder<UTexture2D> WideButton_Obj;
 		ConstructorHelpers::FObjectFinder<UTexture2D> LevelSelectFrontMenu_Obj;
-		ConstructorHelpers::FObjectFinder<UTexture2D> LockTexture_256_Obj;
+		ConstructorHelpers::FObjectFinder<UTexture2D> LockTexture_Obj;
 		ConstructorHelpers::FObjectFinder<UTexture2D> PlayLevelMenu_1_Obj;
 		ConstructorHelpers::FObjectFinder<UTexture2D> PlayLevelMenu_2_Obj;
 		ConstructorHelpers::FObjectFinder<UTexture2D> PlayLevelMenu_3_Obj;
@@ -165,7 +169,7 @@ AJumpyFrogsHUD::AJumpyFrogsHUD()
 			, GreenLayer_Obj(TEXT("/Game/UI/Textures/GreenLayer.GreenLayer"))
 			, WideButton_Obj(TEXT("/Game/UI/Textures/NewWideButton"))
 			, LevelSelectFrontMenu_Obj(TEXT("/Game/UI/Textures/LevelSelectFrontMenu.LevelSelectFrontMenu"))
-			, LockTexture_256_Obj(TEXT("/Game/UI/Textures/LockTexture_256.LockTexture_256"))
+			, LockTexture_Obj(TEXT("/Game/UI/Textures/LockTexture.LockTexture"))
 			, PlayLevelMenu_1_Obj(TEXT("/Game/UI/Textures/PlayLevelMenu_1.PlayLevelMenu_1"))
 			, PlayLevelMenu_2_Obj(TEXT("/Game/UI/Textures/PlayLevelMenu_2.PlayLevelMenu_2"))
 			, PlayLevelMenu_3_Obj(TEXT("/Game/UI/Textures/PlayLevelMenu_3.PlayLevelMenu_3"))
@@ -206,7 +210,7 @@ AJumpyFrogsHUD::AJumpyFrogsHUD()
 	GreenLayer = ConstructorStatics.GreenLayer_Obj.Object;
 	WideButton = ConstructorStatics.WideButton_Obj.Object;
 	LevelSelectFrontMenu = ConstructorStatics.LevelSelectFrontMenu_Obj.Object;
-	LockTexture_256 = ConstructorStatics.LockTexture_256_Obj.Object;
+	LockTexture = ConstructorStatics.LockTexture_Obj.Object;
 	PlayLevelMenu_1 = ConstructorStatics.PlayLevelMenu_1_Obj.Object;
 	PlayLevelMenu_2 = ConstructorStatics.PlayLevelMenu_2_Obj.Object;
 	PlayLevelMenu_3 = ConstructorStatics.PlayLevelMenu_3_Obj.Object;
@@ -348,7 +352,7 @@ void AJumpyFrogsHUD::DrawHUD()
 		{
 			if (UnlockedArray[i + DeltaLevel - 1])
 			{
-				DrawTexture(LockTexture_256, PosX, PosY, BoxTexSize.X, BoxTexSize.Y, 0.0f, 0.0f, 1.0f, 1.0f);
+				DrawTexture(LockTexture, PosX, PosY, BoxTexSize.X, BoxTexSize.Y, 0.0f, 0.0f, 1.0f, 1.0f);
 			}
 			else
 			{
@@ -413,7 +417,7 @@ void AJumpyFrogsHUD::DrawHUD()
 		{
 			if (UnlockedArray[i + DeltaLevel - 1])
 			{
-				DrawTexture(LockTexture_256, PosX, PosY, BoxTexSize.X, BoxTexSize.Y, 0.0f, 0.0f, 1.0f, 1.0f);
+				DrawTexture(LockTexture, PosX, PosY, BoxTexSize.X, BoxTexSize.Y, 0.0f, 0.0f, 1.0f, 1.0f);
 			}
 			else
 			{
@@ -478,7 +482,7 @@ void AJumpyFrogsHUD::DrawHUD()
 		{
 			if (UnlockedArray[i + DeltaLevel])
 			{
-				DrawTexture(LockTexture_256, PosX, PosY, BoxTexSize.X, BoxTexSize.Y, 0.0f, 0.0f, 1.0f, 1.0f);
+				DrawTexture(LockTexture, PosX, PosY, BoxTexSize.X, BoxTexSize.Y, 0.0f, 0.0f, 1.0f, 1.0f);
 			}
 			else
 			{
@@ -531,7 +535,7 @@ void AJumpyFrogsHUD::DrawHUD()
 		{
 			if (UnlockedArray[i + DeltaLevel])
 			{
-				DrawTexture(LockTexture_256, PosX, PosY, BoxTexSize.X, BoxTexSize.Y, 0.0f, 0.0f, 1.0f, 1.0f);
+				DrawTexture(LockTexture, PosX, PosY, BoxTexSize.X, BoxTexSize.Y, 0.0f, 0.0f, 1.0f, 1.0f);
 			}
 			else
 			{
@@ -578,7 +582,7 @@ void AJumpyFrogsHUD::DrawHUD()
 		
 		if (UnlockedArray[100]) //if unlocked (false means its unlocked)
 		{
-			DrawTexture(LockTexture_256, float((SD.X / 2) + (SD.X / 8)) - BoxTexSize.Y / 2, float(SD.X / 7.3f), BoxTexSize.Y, BoxTexSize.Y, 0.0f, 0.0f, 1.0f, 1.0f);
+			DrawTexture(LockTexture, float((SD.X / 2) + (SD.X / 8)) - BoxTexSize.Y / 2, float(SD.X / 7.3f), BoxTexSize.Y, BoxTexSize.Y, 0.0f, 0.0f, 1.0f, 1.0f);
 		}
 		else //draw lock texture
 		{
@@ -586,7 +590,7 @@ void AJumpyFrogsHUD::DrawHUD()
 		}
 		if (UnlockedArray[200])  //if unlocked
 		{
-			DrawTexture(LockTexture_256, float((SD.X / 4) + (SD.X / 8)) - BoxTexSize.Y / 2, float(SD.X / 8 + SD.X / 8 * 1.49f), BoxTexSize.Y, BoxTexSize.Y, 0.0f, 0.0f, 1.0f, 1.0f);
+			DrawTexture(LockTexture, float((SD.X / 4) + (SD.X / 8)) - BoxTexSize.Y / 2, float(SD.X / 8 + SD.X / 8 * 1.49f), BoxTexSize.Y, BoxTexSize.Y, 0.0f, 0.0f, 1.0f, 1.0f);
 			//AddHitBox(FVector2D(float(SD.X / 4), float(SD.X / 8)), BoxTexSize, "Bombs", false);
 		}
 		else //draw lock texture
@@ -595,7 +599,7 @@ void AJumpyFrogsHUD::DrawHUD()
 		}
 		if (UnlockedArray[300])  //if unlocked
 		{
-			DrawTexture(LockTexture_256, float((SD.X / 2) + (SD.X / 8)) - BoxTexSize.Y / 2, float(SD.X / 8 + SD.X / 8 * 1.49f), BoxTexSize.Y, BoxTexSize.Y, 0.0f, 0.0f, 1.0f, 1.0f);
+			DrawTexture(LockTexture, float((SD.X / 2) + (SD.X / 8)) - BoxTexSize.Y / 2, float(SD.X / 8 + SD.X / 8 * 1.49f), BoxTexSize.Y, BoxTexSize.Y, 0.0f, 0.0f, 1.0f, 1.0f);
 		}
 		else
 		{
@@ -851,8 +855,8 @@ void AJumpyFrogsHUD::DrawHUD()
 		//if (bLockedTip)
 		//{
 		//	FVector2D PicSize = FVector2D(SD.X / 4, SD.X / 4 / 4 * 3);
-		//	//DrawTexture(LockTexture_256, SD.X / 2, SD.Y / 2 - PicSize.Y*1.2f, PicSize.Y, PicSize.Y, 0.0f, 0.0f, 1.0f, 1.0f);
-		//	DrawTexture(LockTexture_256, SD.X / 2 - PicSize.Y * 0.75f, SD.Y / 2 - PicSize.Y * 1.2f, PicSize.Y * 1.5f, PicSize.Y * 1.5f, 0.0f, 0.0f, 1.0f, 1.0f);
+		//	//DrawTexture(LockTexture, SD.X / 2, SD.Y / 2 - PicSize.Y*1.2f, PicSize.Y, PicSize.Y, 0.0f, 0.0f, 1.0f, 1.0f);
+		//	DrawTexture(LockTexture, SD.X / 2 - PicSize.Y * 0.75f, SD.Y / 2 - PicSize.Y * 1.2f, PicSize.Y * 1.5f, PicSize.Y * 1.5f, 0.0f, 0.0f, 1.0f, 1.0f);
 		//}
 		//else if (bCutStrNextDraw)
 		//{
@@ -2114,7 +2118,7 @@ void AJumpyFrogsHUD::DrawHUD()
 				AddHitBox(FVector2D(SD.X / 4, SD.Y / 2 - SD.X / 8), BoxSize, "LevUnlClickd", true, 1);
 				if (bDrawLock)
 				{
-					DrawTexture(LockTexture_256, SD.X / 2 - PicSize.Y / 2, SD.Y / 2 - PicSize.Y / 2.25f, PicSize.Y, PicSize.Y, 0.0f, 0.0f, 1.0f, 1.0f);
+					DrawTexture(LockTexture, SD.X / 2 - PicSize.Y / 2, SD.Y / 2 - PicSize.Y / 2.25f, PicSize.Y, PicSize.Y, 0.0f, 0.0f, 1.0f, 1.0f);
 				}
 
 				//DrawTexture(LevelSelectFrontMenu , SD.X / 2 - SD.X / 8, SD.Y/2 - SD.X / 16 * 1.5f, SD.X / 4, SD.X / 4 * 3, 0.0f, 0.0f, 1.0f, 0.75f);

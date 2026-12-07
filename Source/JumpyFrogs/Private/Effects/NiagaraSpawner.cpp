@@ -2,9 +2,11 @@
 
 
 #include "Effects/NiagaraSpawner.h"
-
+#include "Engine/World.h"
+#include "UObject/ConstructorHelpers.h"
 #include "NiagaraFunctionLibrary.h"
 #include "NiagaraComponent.h"
+//#include "NiagaraSystem.h"
 
 // Sets default values
 ANiagaraSpawner::ANiagaraSpawner()

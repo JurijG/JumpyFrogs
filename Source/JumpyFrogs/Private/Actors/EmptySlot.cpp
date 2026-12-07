@@ -3,6 +3,8 @@
 
 #include "Actors/EmptySlot.h"
 #include "Components/BoxComponent.h"
+#include "UObject/ConstructorHelpers.h"
+
 
 // Sets default values
 AEmptySlot::AEmptySlot()

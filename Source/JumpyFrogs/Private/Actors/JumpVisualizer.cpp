@@ -5,7 +5,7 @@
 #include "NiagaraComponent.h"
 #include "NiagaraSystem.h"
 #include "NiagaraDataInterfaceArrayFunctionLibrary.h"
-
+#include "UObject/ConstructorHelpers.h"
 #include "NiagaraFunctionLibrary.h"
 // Sets default values
 AJumpVisualizer::AJumpVisualizer()

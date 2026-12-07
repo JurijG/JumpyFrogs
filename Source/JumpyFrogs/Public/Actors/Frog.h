@@ -13,6 +13,7 @@ class USkeletalMeshComponent;
 class UBoxComponent;
 class UMaterialInstance;
 //class UAnimMontage;
+class UMaterial;
 
 UENUM() //UENUM(BlueprintType)
 enum class EJumpMontage : uint8
