@@ -151,8 +151,8 @@
 
 #include "FirebaseManager.h"
 
-//#include "firebase/app.h"
-//#include "firebase/analytics.h"
+#include "firebase/app.h"
+#include "firebase/analytics.h"
 //#include "firebase/crashlytics.h"
 
 UFirebaseManager::UFirebaseManager()    

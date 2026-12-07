@@ -4,7 +4,12 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
+#include "Engine/DataTable.h"
 #include "LilyPads.generated.h"
+
+
+class UStaticMeshComponent;
+//class UDataTable;
 
 UCLASS()
 class JUMPYFROGS_API ALilyPads : public AActor

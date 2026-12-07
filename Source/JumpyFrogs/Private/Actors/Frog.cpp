@@ -5,9 +5,18 @@
 //#include "Particles/ParticleSystemComponent.h"
 //#include "Components/CapsuleComponent.h"
 //#include "Components/StaticMeshComponent.h"
+#include "UObject/ConstructorHelpers.h"
+#include "Engine/SkeletalMesh.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Components/BoxComponent.h"
+#include "Animation/AnimMontage.h"
+#include "Materials/Material.h"
+#include "Materials/MaterialInstance.h"
+
 #include "Interfaces/GameModeInterface.h"
+#include "Engine/World.h"
+#include "Animation/AnimInstance.h"
+
 //#include "SharedData.h"
 // Sets default values
 AFrog::AFrog()

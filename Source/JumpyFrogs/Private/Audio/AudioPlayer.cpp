@@ -2,6 +2,7 @@
 
 
 #include "Audio/AudioPlayer.h"
+#include "UObject/ConstructorHelpers.h"
 #include "Sound/SoundCue.h"
 
 // Sets default values

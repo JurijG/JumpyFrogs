@@ -5,6 +5,7 @@
 #include "InputAction.h"
 #include "InputActionValue.h"
 #include "EnhancedInputComponent.h"
+#include "UObject/ConstructorHelpers.h"
 //#include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
 #include "InputMappingContext.h"
@@ -14,6 +15,14 @@
 #include "Interfaces/GameModeInterface.h"
 #include "Interfaces/TeleporterInterface.h"
 #include "SharedData.h"
+#include "Engine/HitResult.h"
+#include "Engine/World.h"
+#include "TimerManager.h"
+#include "Engine/LocalPlayer.h"
+#include "Components/PrimitiveComponent.h"
+//#include "CFS_FChecker.h"
+
+
 // Script / EnhancedInput.InputMappingContext'/Game/IA_DefaultMappingContext.IA_DefaultMappingContext'
 // Script / EnhancedInput.InputAction'/Game/IA_MouseClick.IA_MouseClick'
 // Script / EnhancedInput.InputAction'/Game/IA_MouseRelease.IA_MouseRelease'

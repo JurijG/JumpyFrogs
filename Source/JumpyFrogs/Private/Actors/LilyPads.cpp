@@ -1,5 +1,10 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 #include "Actors/LilyPads.h"
+#include "Materials/Material.h"
+#include "Engine/StaticMesh.h"
+#include "Engine/DataTable.h"
+#include "UObject/ConstructorHelpers.h"
+#include "Components/StaticMeshComponent.h"
 
 // Sets default values
 ALilyPads::ALilyPads()

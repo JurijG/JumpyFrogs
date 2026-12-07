@@ -7,6 +7,8 @@
 #include "TeleportShadowGhost.generated.h"
 
 //class UStaticMeshComponent;
+class UMaterialInstanceDynamic;
+
 UCLASS()
 class JUMPYFROGS_API ATeleportShadowGhost : public AActor
 {
@@ -15,6 +17,7 @@ class JUMPYFROGS_API ATeleportShadowGhost : public AActor
 public:	
 	// Sets default values for this actor's properties
 	ATeleportShadowGhost();
+
 	void SetRelativeEndLocation(FVector FrogEndMeshLoc);
 protected:
 	// Called when the game starts or when spawned

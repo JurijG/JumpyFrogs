@@ -1,6 +1,8 @@
 //Copyright(c) 2011-2026 Jurij Gantar. All Rights Reserved.
 
 #include "JumpyFrogsGameMode.h"
+
+#include "UObject/ConstructorHelpers.h"
 #include "Pawns/PlayerPawn.h"
 #include "Controllers/JumpyFrogsPlayerController.h"
 #include "UI/JumpyFrogsHUD.h"
@@ -17,10 +19,14 @@
 #include "Serialization/BufferArchive.h"
 
 #include "Interfaces/NiagaraSpawnInterface.h"
+#include "Engine/World.h"
 
+#include "Engine/Engine.h"
 
+#include "TimerManager.h"
 #include "Audio/AudioPlayer.h"
 #include "Effects/NiagaraSpawner.h"
+#include "Engine/DataTable.h"
 
 //#include "Actors/TeleportShadowGhost.h"
 

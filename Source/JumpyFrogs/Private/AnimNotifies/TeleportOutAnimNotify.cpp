@@ -4,6 +4,10 @@
 #include "AnimNotifies/TeleportOutAnimNotify.h"
 #include "Interfaces/FrogInterface.h"
 #include "Interfaces/GameModeInterface.h"
+#include "GameFramework/Actor.h"
+#include "Components/SkeletalMeshComponent.h"
+#include "Animation/AnimSequenceBase.h"
+
 
 void UTeleportOutAnimNotify::Notify(USkeletalMeshComponent* MeshComp, UAnimSequenceBase* Animation, const FAnimNotifyEventReference& EventReference)
 {

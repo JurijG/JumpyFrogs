@@ -15,6 +15,7 @@
 class UInputAction;
 class UInputMappingContext;
 class AJumpVisualizer;
+//class UEnhancedInputLocalPlayerSubsystem;
 
 UCLASS()
 class JUMPYFROGS_API AJumpyFrogsPlayerController : public APlayerController

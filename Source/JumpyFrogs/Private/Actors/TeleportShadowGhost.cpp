@@ -2,6 +2,17 @@
 
 
 #include "Actors/TeleportShadowGhost.h"
+#include "UObject/ConstructorHelpers.h"
+#include "Components/StaticMeshComponent.h"
+#include "Materials/MaterialInstance.h"
+#include "Materials/MaterialInstanceDynamic.h"
+#include "Engine/World.h"
+#include "Engine/StaticMesh.h"
+#include "TimerManager.h"
+
+//#include "Scene/StaticMesh.h"
+
+//#include "Components/SceneComponent.h"
 
 // Sets default values
 ATeleportShadowGhost::ATeleportShadowGhost()

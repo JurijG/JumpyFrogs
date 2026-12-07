@@ -391,7 +391,7 @@ private:
 	UTexture2D* WideButton;
 	//class UTexture2D* LevelFailedCleared;
 	UTexture2D* LevelSelectFrontMenu;
-	UTexture2D* LockTexture_256;
+	UTexture2D* LockTexture;
 	//class UTexture2D* NextClose;
 	//class UTexture2D* PlayIcon;
 	UTexture2D* PlayLevelMenu_1;

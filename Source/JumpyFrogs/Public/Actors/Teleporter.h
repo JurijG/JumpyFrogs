@@ -9,6 +9,7 @@
 
 
 class UNiagaraComponent;
+class UMaterial;
 UCLASS()
 class JUMPYFROGS_API ATeleporter : public AActor, public ITeleporterInterface
 {

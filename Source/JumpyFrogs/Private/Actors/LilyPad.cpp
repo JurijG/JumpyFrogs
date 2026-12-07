@@ -3,6 +3,13 @@
 
 #include "Actors/LilyPad.h"
 #include "Components/BoxComponent.h"
+#include "Materials/Material.h"
+#include "Components/SceneComponent.h" 
+#include "Components/StaticMeshComponent.h"
+#include "Engine/StaticMesh.h"
+#include "UObject/ConstructorHelpers.h"
+#include "Materials/MaterialInstanceDynamic.h"
+//#include "Engine/DataTable.h"
 
 // Sets default values
 ALilyPad::ALilyPad()

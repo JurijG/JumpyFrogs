@@ -12,6 +12,7 @@
 class USkeletalMeshComponent;
 class UBoxComponent;
 class UMaterialInstance;
+class UMaterial;
 //class UAnimMontage;
 
 UENUM() //UENUM(BlueprintType)
