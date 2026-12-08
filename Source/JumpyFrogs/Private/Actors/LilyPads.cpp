@@ -6,6 +6,7 @@
 #include "UObject/ConstructorHelpers.h"
 #include "Components/StaticMeshComponent.h"
 
+
 // Sets default values
 ALilyPads::ALilyPads()
 {
@@ -41,11 +42,11 @@ ALilyPads::ALilyPads()
 }
 
 // Called when the game starts or when spawned
-void ALilyPads::BeginPlay()
-{
-	Super::BeginPlay();
-	
-}
+//void ALilyPads::BeginPlay()
+//{
+//	Super::BeginPlay();
+//	
+//}
 void ALilyPads::ReApplyStaticMesh(int32 WhichMesh)
 {
 	UStaticMesh* NewMesh;

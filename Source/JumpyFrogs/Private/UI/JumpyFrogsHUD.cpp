@@ -17,7 +17,8 @@
 #include "UI/SFrogFacts.h"
 #include "Engine/Engine.h"
 #include "Engine/Texture2D.h"
-
+#include "TimerManager.h"
+#include "JumpyFrogsGameState.h"
 
 //#include "../../../../../../../Epic Games/UE_5.3/Engine/Plugins/Editor/ObjectMixer/ObjectMixer/Source/ObjectMixer/Public/Views/List/ObjectMixerEditorList.h"
 //#include "Algo/RandomShuffle.h"
@@ -232,7 +233,58 @@ AJumpyFrogsHUD::AJumpyFrogsHUD()
 void AJumpyFrogsHUD::DrawHUD()
 {
 	Super::DrawHUD();
-	SD = FVector2D(Canvas->SizeX, Canvas->SizeY);
+
+
+	if (true)
+	{
+		//debug test:
+		FIntPoint ViewportSize;
+		GetOwningPlayerController()->GetViewportSize(
+			ViewportSize.X,
+			ViewportSize.Y
+		);
+
+		FString DebugText = FString::Printf(
+			TEXT("Canvas: %d x %d\nViewport: %d x %d \nOrgX: %.0f , OrgY %.0f"),
+			// TEXT("Canvas: %.0f x %.0f\nViewport: %.0f x %.0f"),
+			Canvas->SizeX,
+			Canvas->SizeY,
+			ViewportSize.X,
+			ViewportSize.Y,
+			Canvas->OrgX,
+			Canvas->OrgY
+		);
+		float DebugTextWidth;
+		float DebugTextHeight;
+		GetTextSize(
+			DebugText,
+			DebugTextWidth,
+			DebugTextHeight,
+			nullptr,
+			2.f
+		);
+		DrawText(
+			DebugText,
+			FLinearColor::Black,
+			Canvas->SizeX * 0.5f - (DebugTextWidth * 0.2f),
+			Canvas->SizeY * 0.15f, 0, 2.f, false
+		);
+		Canvas->K2_DrawBox(
+			FVector2D(0.0f, 0.0f),
+			FVector2D(Canvas->SizeX, Canvas->SizeY),
+			3.0f,
+			FLinearColor::Green
+		);
+	}
+
+	AJumpyFrogsGameState* CurrentGameState = GetWorld()->GetGameState<AJumpyFrogsGameState>();
+	if (!CurrentGameState || !Canvas)
+	{
+		return;
+	}
+	FVector2D SD = FVector2D(Canvas->SizeX, Canvas->SizeY);
+	CurrentGameState->SetLastDrawCanvasSize(SD);// TODO: Re-enable Canvas-size fallback if GetViewportSize()
+	// SD = FVector2D(Canvas->SizeX, Canvas->SizeY);
 	/*
 	if (bGameOver)
 	{

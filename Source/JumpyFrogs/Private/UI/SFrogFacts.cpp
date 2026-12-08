@@ -20,11 +20,31 @@ void SFrogFacts::Construct(const FArguments& InArgs)
 	//);
 	SetCanTick(true);
 
-	CurrentFont = FSlateFontInfo(FPaths::ProjectDir() / TEXT("Fonts/JFont.ttf"), 80);
+	//CurrentFont = FSlateFontInfo(FPaths::ProjectDir() / TEXT("Fonts/JFont.ttf"), 80);
+	TSharedPtr<const FCompositeFont> CurrentCompositeFont =
+		MakeShared<FCompositeFont>(
+			FName(TEXT("JFont")),
+			FPaths::ProjectDir() / TEXT("Fonts/JFont.ttf"),
+			EFontHinting::Default,
+			EFontLoadingPolicy::LazyLoad
+		);
+
+	CurrentFont = FSlateFontInfo(CurrentCompositeFont, 80);
+	
 	CurrentFont.OutlineSettings.OutlineSize = 4;
 	CurrentFont.OutlineSettings.OutlineColor = FLinearColor::Black;
 
-	ChineseFont = FSlateFontInfo(FPaths::ProjectDir() / TEXT("Fonts/DroidSansFallback.ttf"), 80);
+	//ChineseFont = FSlateFontInfo(FPaths::ProjectDir() / TEXT("Fonts/DroidSansFallback.ttf"), 80);
+	TSharedPtr<const FCompositeFont> ChineseCompositeFont =
+		MakeShared<FCompositeFont>(
+			FName(TEXT("DroidSansFallback")),
+			FPaths::ProjectDir() / TEXT("Fonts/DroidSansFallback.ttf"),
+			EFontHinting::Default,
+			EFontLoadingPolicy::LazyLoad
+		);
+
+	ChineseFont = FSlateFontInfo(ChineseCompositeFont, 80);
+
 	ChineseFont.OutlineSettings.OutlineSize = 2;
 	ChineseFont.OutlineSettings.OutlineColor = FLinearColor::Black;
 	const FMargin ContentPadding = FMargin(500.f, 300.f);

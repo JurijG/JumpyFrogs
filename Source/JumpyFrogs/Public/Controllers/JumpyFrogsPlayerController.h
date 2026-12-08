@@ -32,6 +32,8 @@ public:
 	void MouseOrTouchEnd();
 
 	void ResetVizualizer();
+
+	virtual void ProcessTouchHitResult(const FInputDeviceId DeviceId, uint32 Handle, ETouchType::Type Type, const FVector2D& TouchLocation, const FHitResult& HitResult, const bool bHit) override;
 protected:
 
 	//void BeginPlay() override;
@@ -41,13 +43,13 @@ protected:
 
 
 	UPROPERTY(EditAnywhere, Category = "Input")
-	class UInputAction* IA_MouseClick;
+	UInputAction* IA_MouseClick;
 	UPROPERTY(EditAnywhere, Category = "Input")
-	class UInputAction* IA_MouseRelease;
+	UInputAction* IA_MouseRelease;
 	UPROPERTY(EditAnywhere, Category = "Input")
-	class UInputAction* IA_TouchStart;
+	UInputAction* IA_TouchStart;
 	UPROPERTY(EditAnywhere, Category = "Input")
-	class UInputAction* IA_TouchEnd;
+	UInputAction* IA_TouchEnd;
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = Input, meta = (AllowPrivateAccess = "true"))
 	UInputMappingContext* IMC_Default_MappingContext;
@@ -56,14 +58,16 @@ protected:
 
 	bool CheckIfFrogAlreadyAdded(const FVector InFrogLoc);
 
-	void OnMouseClicked();
 	void ResetClickCount();
+
+	void OnMouseClicked();
 	void OnMousePulse();
 	void OnMouseReleased();
 
 	
-
+	
 	void OnTouchStart(const FInputActionValue& Value);
+	void OnTouchPulse(const FInputActionValue& Value);
 	void OnTouchEnd(const FInputActionValue& Value);
 
 	

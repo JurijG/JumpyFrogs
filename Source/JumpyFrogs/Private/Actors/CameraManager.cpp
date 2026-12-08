@@ -3,7 +3,8 @@
 #include "Kismet/GameplayStatics.h"
 #include "JumpyFrogsGameMode.h"
 #include "GameInstances/JumpyFrogsGameInstance.h"
-
+#include "Engine/World.h"
+#include "TimerManager.h"
 // Sets default values
 ACameraManager::ACameraManager()
 {

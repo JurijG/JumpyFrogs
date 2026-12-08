@@ -27,6 +27,8 @@ public:
 
 protected:
 
+	//const FHUDHitBox* GetHitBoxAtCoordinates(FVector2D InHitLocation, bool bConsumingInput = false) const;
+
 	TArray <bool> UnlockedArray;
 	TArray <int32> HighScoreArray;
 	//int32 PlayTime;
@@ -200,7 +202,7 @@ UFUNCTION(BlueprintImplementableEvent, category = JumpyFrogsHUD_BP)
 	//UFUNCTION(Exec, BlueprintCallable, Category = JumpyFrogs)
 	//void CutTheStringIntoPiesces(FString CurrentTip, FVector2D ScreenDimensions); //, FVector2D ScreenDimensions
 
-	FVector2D SD;
+	//FVector2D SD;
 	//camera moving related functions, they trigger things after a timer, main camera function are in gamemode script
 	void GoToCredits();
 	void GoToHome();

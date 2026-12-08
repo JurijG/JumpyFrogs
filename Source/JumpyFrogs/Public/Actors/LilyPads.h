@@ -4,9 +4,12 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
+#include "Engine/DataTable.h"
 #include "LilyPads.generated.h"
 
 class UStaticMeshComponent;
+//class UDataTable;
+//class FTableRowBase;
 
 UCLASS()
 class JUMPYFROGS_API ALilyPads : public AActor
@@ -23,11 +26,11 @@ public:
 
 protected:
 	// Called when the game starts or when spawned
-	virtual void BeginPlay() override;
+	//virtual void BeginPlay() override;
 
 	/** StaticMesh component */
 	UPROPERTY(Category = Block, VisibleDefaultsOnly, BlueprintReadOnly, meta = (AllowPrivateAccess = "true"))
-	class UStaticMeshComponent* LilyPadsMesh;
+	UStaticMeshComponent* LilyPadsMesh;
 
 public:	
 	UDataTable* LillyPadsDataTable;
