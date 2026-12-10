@@ -68,7 +68,9 @@ protected:
 	
 	void OnTouchStart(const FInputActionValue& Value);
 	void OnTouchPulse(const FInputActionValue& Value);
-	void OnTouchEnd(const FInputActionValue& Value);
+	//void OnTouchEnd(const FInputActionValue& Value);
+
+	void OnTouchCanceled(const FInputActionValue& Value);
 
 	
 	//const bool IsTeleporterAlreadyMarked(const FVector TeleporterLoc);

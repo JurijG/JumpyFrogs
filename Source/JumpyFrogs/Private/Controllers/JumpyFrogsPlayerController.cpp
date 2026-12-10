@@ -101,8 +101,10 @@ void AJumpyFrogsPlayerController::SetupInputComponent()
         
         EnhancedInput->BindAction(IA_TouchStart, ETriggerEvent::Started, this, &AJumpyFrogsPlayerController::OnTouchStart);
         EnhancedInput->BindAction(IA_TouchStart, ETriggerEvent::Triggered, this, &AJumpyFrogsPlayerController::OnTouchPulse);
-        EnhancedInput->BindAction(IA_TouchEnd, ETriggerEvent::Completed, this, &AJumpyFrogsPlayerController::OnTouchEnd);
+       // EnhancedInput->BindAction(IA_TouchEnd, ETriggerEvent::Completed, this, &AJumpyFrogsPlayerController::OnTouchEnd);
        
+        //EnhancedInput->BindAction(IA_TouchEnd, ETriggerEvent::Completed, this, &AJumpyFrogsPlayerController::OnTouchEnd);
+        EnhancedInput->BindAction(IA_TouchEnd, ETriggerEvent::Canceled, this, &AJumpyFrogsPlayerController::OnTouchCanceled);
 
        // EnhancedInput->BindAction(IA_TouchStart, ETriggerEvent::Started, this, &AJumpyFrogsPlayerController::OnTouchStart);
         
@@ -405,7 +407,21 @@ void AJumpyFrogsPlayerController::OnMouseClicked()
     UE_LOG(LogTemp, Warning, TEXT("OnMouseClicked"));
     UpdateTouchOrClick();
 }
-
+void AJumpyFrogsPlayerController::OnTouchStart(const FInputActionValue& Value)
+{
+    UE_LOG(LogTemp, Warning, TEXT("OnTouchBegin"));
+    // Value.Get<bool>() returns true if pressed
+    if (Value.Get<bool>())
+    {
+        FHitResult Hit;
+        GetHitResultUnderFinger(ETouchIndex::Touch1, ECC_Visibility, false, Hit);
+        if (Hit.GetActor())
+        {
+            UE_LOG(LogTemp, Warning, TEXT("Touch Start: %s"), *Hit.GetActor()->GetName());
+            UpdateTouchOrClick();
+        }
+    }
+}
 void AJumpyFrogsPlayerController::ResetClickCount()
 {
     bWasRecentlyClicked = false;
@@ -466,28 +482,20 @@ void AJumpyFrogsPlayerController::ResetVizualizer()
         JumpVisualizer = nullptr;
     }
 }
-void AJumpyFrogsPlayerController::OnTouchStart(const FInputActionValue& Value)
-{
-    UE_LOG(LogTemp, Warning, TEXT("OnTouchBegin"));
-    // Value.Get<bool>() returns true if pressed
-    if (Value.Get<bool>())
-    {
-        FHitResult Hit;
-        GetHitResultUnderFinger(ETouchIndex::Touch1, ECC_Visibility, false, Hit);
-        if (Hit.GetActor())
-        {
-            UE_LOG(LogTemp, Warning, TEXT("Touch Start: %s"), *Hit.GetActor()->GetName());
-        }
-    }
-}
+
 void AJumpyFrogsPlayerController::OnTouchPulse(const FInputActionValue& Value)
 {
     UE_LOG(LogTemp, Warning, TEXT("OnTouchPulse"));
     UpdateJumpVisualizer();
 }
-void AJumpyFrogsPlayerController::OnTouchEnd(const FInputActionValue& Value)
+//void AJumpyFrogsPlayerController::OnTouchEnd(const FInputActionValue& Value)
+//{
+//    UE_LOG(LogTemp, Warning, TEXT("OnTouchEnd"));
+//    MouseOrTouchEnd();
+//}
+void AJumpyFrogsPlayerController::OnTouchCanceled(const FInputActionValue& Value)
 {
-    UE_LOG(LogTemp, Warning, TEXT("OnTouchEnd"));
+    UE_LOG(LogTemp, Warning, TEXT("OnTouchCanceled"));
     MouseOrTouchEnd();
 }
 
@@ -565,7 +573,7 @@ void AJumpyFrogsPlayerController::ProcessTouchHitResult(const FInputDeviceId Dev
     FVector2D AdjustedLocation = TouchLocation;
 
     // Apply coordinate correction here, once established.
-    UE_LOG(LogTemp, Warning,
+   /* UE_LOG(LogTemp, Warning,
         TEXT("TouchLocation: X=%f Y=%f"),
         TouchLocation.X,
         TouchLocation.Y);
@@ -581,7 +589,7 @@ void AJumpyFrogsPlayerController::ProcessTouchHitResult(const FInputDeviceId Dev
                 TouchLocation.Y
             )
         );
-    }
+    }*/
 
     AJumpyFrogsGameState* GameState = GetWorld()->GetGameState<AJumpyFrogsGameState>();
 
@@ -594,7 +602,7 @@ void AJumpyFrogsPlayerController::ProcessTouchHitResult(const FInputDeviceId Dev
         {
             GEngine->GameViewport->GetViewportSize(ViewportSize);
         }
-        GEngine->AddOnScreenDebugMessage(126, 5.0f, FColor::Yellow, FString::Printf(TEXT("CanvasSize: %s"), *CanvasSize.ToString()));
+       /* GEngine->AddOnScreenDebugMessage(126, 5.0f, FColor::Yellow, FString::Printf(TEXT("CanvasSize: %s"), *CanvasSize.ToString()));
         GEngine->AddOnScreenDebugMessage(127, 5.0f, FColor::Yellow, FString::Printf(TEXT("ViewportSize: %s"), *ViewportSize.ToString()));
         UE_LOG(LogTemp, Warning,
             TEXT("TOUCH RAW: X=%.2f Y=%.2f | Viewport: %.2f x %.2f | Canvas: %.2f x %.2f"),
@@ -604,23 +612,23 @@ void AJumpyFrogsPlayerController::ProcessTouchHitResult(const FInputDeviceId Dev
             ViewportSize.Y,
             CanvasSize.X,
             CanvasSize.Y
-        );
+        );*/
 
         if (ViewportSize != CanvasSize)
         {
             double Offset = (ViewportSize.X - CanvasSize.X) * 0.5f;
-            AdjustedLocation.X = TouchLocation.X + Offset;
+            AdjustedLocation.X = TouchLocation.X - Offset;
             double OffsetY = ViewportSize.Y - CanvasSize.Y;
-            AdjustedLocation.Y = TouchLocation.Y - OffsetY;
+            AdjustedLocation.Y = TouchLocation.Y + OffsetY;
             //GEngine->AddOnScreenDebugMessage(124, 5.0f, FColor::Yellow, FString::Printf(TEXT("InputTouch : ViewportSize.Y != CanvasSize.Y")));
         }
-        UE_LOG(LogTemp, Warning,
+       /* UE_LOG(LogTemp, Warning,
             TEXT("HUD TOUCH: Raw=(%.2f, %.2f) Adjusted=(%.2f, %.2f)"),
             TouchLocation.X,
             TouchLocation.Y,
             AdjustedLocation.X,
             AdjustedLocation.Y
-        );
+        );*/
     }
     Super::ProcessTouchHitResult(DeviceId, Handle, Type, AdjustedLocation, HitResult, bHit);
 }

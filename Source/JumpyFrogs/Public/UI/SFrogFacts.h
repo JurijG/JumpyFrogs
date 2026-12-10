@@ -45,8 +45,8 @@ protected:
 	TWeakObjectPtr<AJumpyFrogsHUD> OwningHUD;
 
 	
-
-	FVector2D GetScreenSize();
+	FMargin OffsetPadding;
+	FVector2D GetScreenSize(FMargin& OutPadding);
 
 	FSlateFontInfo FitTextToBox(const FText& Text, const FSlateFontInfo& BaseFont, float MaxWidth = 0.f, float MaxHeight = 0.f, int32 MinFontSize = 10);
 };

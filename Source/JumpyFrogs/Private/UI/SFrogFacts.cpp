@@ -6,6 +6,7 @@
 #include "Engine/Engine.h"
 #include "Engine/GameViewportClient.h"
 #include "UnrealClient.h"
+#include "JumpyFrogsGameState.h"
 
 #define LOCTEXT_NAMESPACE "FactsLibrary"
 
@@ -54,7 +55,7 @@ void SFrogFacts::Construct(const FArguments& InArgs)
 	//float MaxTextWidth = 800.f;    // max width in pixels
 	//float MaxTextHeight = 400.f;   // optional max height
 
-	FVector2D ScreenSize = GetScreenSize();
+	FVector2D ScreenSize = GetScreenSize(OffsetPadding);
 
 	FSlateFontInfo FittedFont = FitTextToBox(DisplayText, bChineseFont ? ChineseFont : CurrentFont, ScreenSize.X, ScreenSize.Y);
 	
@@ -76,7 +77,7 @@ void SFrogFacts::Construct(const FArguments& InArgs)
 						+ SVerticalBox::Slot()
 						[
 							SNew(SBox)
-								.Padding(FMargin(50.f, 20.f, 50.f, 210.f)) // Left=50, Top=20, Right=50, Bottom=0
+								.Padding(FMargin(50.f, 20.f, 50.f, 210.f) + OffsetPadding) // Left=50, Top=20, Right=50, Bottom=0
 								//.MaxDesiredWidth(800.f)
 								[
 									SAssignNew(FactTextBlock, STextBlock)
@@ -99,7 +100,7 @@ void SFrogFacts::Construct(const FArguments& InArgs)
 			+ SOverlay::Slot()
 				.HAlign(HAlign_Center)
 				.VAlign(VAlign_Bottom)
-				.Padding(FMargin(0.f, 0.f, 0.f, 65.f)) // 20 px from bottom
+				.Padding(FMargin(0.f, 0.f, 0.f, 65.f) + OffsetPadding) // 20 px from bottom
 				[
 					SAssignNew(PageNumberTextBlock, STextBlock)
 						.Text(FText::FromString("Test"))
@@ -139,7 +140,8 @@ void SFrogFacts::UpdateTextBlock()
 	if (!FactTextBlock.IsValid())
 		return;
 	// Get the current viewport size
-	FVector2D ScreenSize = GetScreenSize();
+	
+		FVector2D ScreenSize = GetScreenSize(OffsetPadding);
 
 	/*if (true)
 	{
@@ -159,14 +161,51 @@ void SFrogFacts::Tick(const FGeometry& AllottedGeometry, const double InCurrentT
 	CurrentFont.OutlineSettings.OutlineColor.A = CurrentOpacity;
 	ChineseFont.OutlineSettings.OutlineColor.A = CurrentOpacity;
 }
-FVector2D SFrogFacts::GetScreenSize()
+//FVector2D SFrogFacts::GetScreenSize()
+//{
+//	if (GEngine && GEngine->GameViewport)
+//	{
+//		FIntPoint Size = GEngine->GameViewport->Viewport->GetSizeXY();
+//		return FVector2D((float)Size.X, (float)Size.Y);
+//	}
+//	return FVector2D(1920.f, 1080.f); // fallback
+//}
+FVector2D SFrogFacts::GetScreenSize(FMargin& OutPadding)
 {
+	
+	OutPadding = FMargin(0.f, 0.f, 0.f, 0.f);
+
+	FIntPoint ViewportSize; /* get viewport size */;
+	FVector2D CanvasSize;  /* get canvas size */;
 	if (GEngine && GEngine->GameViewport)
 	{
-		FIntPoint Size = GEngine->GameViewport->Viewport->GetSizeXY();
-		return FVector2D((float)Size.X, (float)Size.Y);
+		if (UWorld* World = GEngine->GameViewport->GetWorld())
+		{
+			if (AJumpyFrogsGameState* GameState = World->GetGameState<AJumpyFrogsGameState>())
+			{
+				CanvasSize = GameState->GetLastDrawCanvasSize();
+				
+			}
+		}
+		if (GEngine->GameViewport->Viewport)
+		{
+			ViewportSize = GEngine->GameViewport->Viewport->GetSizeXY();
+		}
+		/*CanvasSize.X *= 0.7f;
+		CanvasSize.Y *= 0.7f;*/
+
+		if (CanvasSize.X > 10.f && CanvasSize.Y > 10.f)
+		{
+			float OffsetX = ((float)ViewportSize.X - CanvasSize.X) * 0.5;
+			float OffsetY = ((float)ViewportSize.Y - CanvasSize.Y);
+			OutPadding.Left += OffsetX + 24.f;
+			OutPadding.Right += OffsetX + 24.f;
+			OutPadding.Bottom += OffsetY;
+			return CanvasSize;
+		}
+		return ViewportSize;
 	}
-	return FVector2D(1920.f, 1080.f); // fallback
+	return FVector2D(1920.f, 1080.f);
 }
 
 FSlateFontInfo SFrogFacts::FitTextToBox(const FText& Text, const FSlateFontInfo& BaseFont, float MaxWidth, float MaxHeight, int32 MinFontSize)

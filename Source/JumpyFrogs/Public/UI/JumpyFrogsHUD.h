@@ -251,7 +251,7 @@ private:
 
 	TSharedPtr<class SFrogFacts>  FrogFactsWidget;
 	TSharedPtr<class SWidget>  FrogFactsContainer;
-
+	
 
 	/*UPROPERTY(EditAnywhere, Category = "UI")
 	UUserWidget* CreatedWidget;

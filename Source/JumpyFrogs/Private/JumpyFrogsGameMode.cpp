@@ -59,13 +59,14 @@
 #include "Runtime/Engine/Classes/Components/ApplicationLifecycleComponent.h"
 #include "SharedData.h"
 #include "Actors/LilyPad.h"
-
+#include "JumpyFrogsGameState.h"
 
 AJumpyFrogsGameMode::AJumpyFrogsGameMode()
 {
 	DefaultPawnClass = APlayerPawn::StaticClass();
 	PlayerControllerClass = AJumpyFrogsPlayerController::StaticClass();
 	HUDClass = AJumpyFrogsHUD::StaticClass();
+	GameStateClass = AJumpyFrogsGameState::StaticClass();
 
 	// Structure to hold one-time initialization
 	struct FConstructorStatics
@@ -600,7 +601,7 @@ void AJumpyFrogsGameMode::SpawnFrogsAndProps()
 	//FrogsArray.Reset();   //Empty();
 	//TheTeleportersArray.Reset();  //Empty();
 
-	//CurrentLevel = 100;
+	CurrentLevel = 100;
 
 	TArray<FLevelsDataList*> SpawnLevelsList;
 	TArray<FTelAndBombsDataList*> TelAndBombsList;
