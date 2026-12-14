@@ -36,10 +36,101 @@ public:
 
 	//AudioStartTime = 0.0f;
 
-	bool bSoundOn = true;
-	uint16 CurrentLevel = 1;
-	bool bFirstMapLoad = true;
-	uint8 SelLang = 0;
+	
+
+	int32 GetCurrentLevel() const
+	{
+		return CurrentLevel;
+	}
+	void SetCurrentLevel(const int32 NewLevel)
+	{
+		CurrentLevel = NewLevel;
+		if (CurrentLevel == 33) { CurrentLevel = 101; }
+		else if (CurrentLevel == 141) { CurrentLevel = 201; }
+		else if (CurrentLevel == 229) { CurrentLevel = 301; }
+		else if (CurrentLevel == 321) { CurrentLevel = 320; }
+		
+	}
+
+	uint8 GetLanguage() const
+	{
+		return Language;
+	}
+	void SetLanguage(const uint8 NewLanguage)
+	{
+		Language = NewLanguage;
+	}
+
+	bool GetIsSoundOn() const
+	{
+		return bIsSoundOn;
+	}
+	void SetIsSoundOn(const bool bIsSoundOnNew)
+	{
+		bIsSoundOn = bIsSoundOnNew;
+	}
+	
+	//bool bFirstMapLoad = true;
+	bool IsGameDataLoaded() const
+	{
+		return bGameDataLoaded;
+	}
+	void SetGameDataLoaded()
+	{
+		bGameDataLoaded = true;
+	}
+
+	const TArray<bool>& GetAchievementsArray() const
+	{
+		return AchievementsArray;
+	}
+
+	void SetAchievementsArray(const TArray<bool>& NewAchievementsArray)
+	{
+		AchievementsArray = NewAchievementsArray;
+	}
+
+
+	const TArray<bool>& GetUnlockedArray() const
+	{
+		return UnlockedArray;
+	}
+
+	void SetUnlockedArray(const TArray<bool>& NewUnlockedArray)
+	{
+		UnlockedArray = NewUnlockedArray;
+	}
+
+
+	const TArray<int32>& GetHighScoreArray() const
+	{
+		return HighScoreArray;
+	}
+
+	void SetHighScoreArray(const TArray<int32>& NewHighScoreArray)
+	{
+		HighScoreArray = NewHighScoreArray;
+	}
+
+
+private:
+	bool bGameDataLoaded = false;
+
+	//uint8 Language = 0;
+	//bool bIsSoundOn = true;
+	int32 CurrentLevel = 1;
+
+	UPROPERTY()
+	bool bIsSoundOn = true;
+	UPROPERTY()
+	uint8 Language = 0;
+	UPROPERTY()
+	TArray<bool> AchievementsArray;
+	UPROPERTY()
+	TArray<bool> UnlockedArray;
+	UPROPERTY()
+	TArray<int32> HighScoreArray;
+	
 
 	//Hud variables_:
 	//bool IsSaveProgressOn;
@@ -54,6 +145,7 @@ public:
 	//TArray<int32> FrogColors;
 	//TArray<int32> FlowerColors;
 
+	
 	////FString Language;
 	//int32 SelLang = 1;
 	//FVector2D FlagUVPos;

@@ -1,7 +1,7 @@
 
 #include "Actors/CameraManager.h"
 #include "Kismet/GameplayStatics.h"
-#include "JumpyFrogsGameMode.h"
+#include "GameModes/JumpyFrogsGameMode.h"
 #include "GameInstances/JumpyFrogsGameInstance.h"
 #include "Engine/World.h"
 #include "TimerManager.h"
@@ -26,52 +26,52 @@ void ACameraManager::BeginPlay()
 {
 	Super::BeginPlay();
 	class AJumpyFrogsGameMode* GameModeReference = (AJumpyFrogsGameMode*)GetWorld()->GetAuthGameMode();
-	GameModeReference->CamDirector = this;
+	//GameModeReference->CamDirector = this;
 	//GameInstanceReference = (UJumpyFrogsGameInstance*)GetWorld()->GetGameInstance();
-	FTimerHandle ch334;
-	GetWorld()->GetTimerManager().SetTimer(ch334, this, &ACameraManager::SetCameraAtStart, 0.05f, false);
+	/*FTimerHandle ch334;
+	GetWorld()->GetTimerManager().SetTimer(ch334, this, &ACameraManager::SetCameraAtStart, 0.05f, false);*/
 	//////SetCameraAtStart();
 }
-void ACameraManager::SetCameraAtStart()
-{
-	APlayerController* OurPlayerController = UGameplayStatics::GetPlayerController(this, 0);
-	class UJumpyFrogsGameInstance* GameInstanceReference = (UJumpyFrogsGameInstance*)GetWorld()->GetGameInstance();
-	if (GameInstanceReference->bFirstMapLoad)
-	{
-		if ((OurPlayerController->GetViewTarget() != CameraOne) && (CameraOne != nullptr))
-		{
-			// Cut instantly to camera one.
-			OurPlayerController->SetViewTarget(CameraOne);
-			FTimerHandle ch3;
-			GetWorld()->GetTimerManager().SetTimer(ch3, this, &ACameraManager::TurnOffbFirstMapLoad, 0.5f, false);
-			//GameInstanceReference->bFirstMapLoad = false;
-		}
-	}
-	else
-	{
-		class AJumpyFrogsGameMode* GameModeReference = (AJumpyFrogsGameMode*)GetWorld()->GetAuthGameMode();
-		if (GameModeReference->bIsCameraHome)
-		{
-			OurPlayerController->SetViewTarget(CameraOne);
-			GameModeReference->bIsCameraHome = false;
-		}
-		else
-		{
-			//GameModeReference->AdjustCamera();
-			OurPlayerController->SetViewTarget(CameraTwo);
-		}
-		//const float SmoothBlendTime = 2.25f;
-		GameModeReference->CamLoc.Z = GameModeReference->Distance + 512.0f;
-		this->CameraTwo->SetActorLocation(GameModeReference->CamLoc);
-		//OurPlayerController->SetViewTargetWithBlend(this->CameraTwo, SmoothBlendTime);
-		OurPlayerController->SetViewTarget(this->CameraTwo);
-	}
-}
+//void ACameraManager::SetCameraAtStart()
+//{
+//	APlayerController* OurPlayerController = UGameplayStatics::GetPlayerController(this, 0);
+//	class UJumpyFrogsGameInstance* GameInstanceReference = (UJumpyFrogsGameInstance*)GetWorld()->GetGameInstance();
+//	if (GameInstanceReference->bFirstMapLoad)
+//	{
+//		if ((OurPlayerController->GetViewTarget() != CameraOne) && (CameraOne != nullptr))
+//		{
+//			// Cut instantly to camera one.
+//			OurPlayerController->SetViewTarget(CameraOne);
+//			FTimerHandle ch3;
+//			GetWorld()->GetTimerManager().SetTimer(ch3, this, &ACameraManager::TurnOffbFirstMapLoad, 0.5f, false);
+//			//GameInstanceReference->bFirstMapLoad = false;
+//		}
+//	}
+//	else
+//	{
+//		class AJumpyFrogsGameMode* GameModeReference = (AJumpyFrogsGameMode*)GetWorld()->GetAuthGameMode();
+//		if (GameModeReference->bIsCameraHome)
+//		{
+//			OurPlayerController->SetViewTarget(CameraOne);
+//			GameModeReference->bIsCameraHome = false;
+//		}
+//		else
+//		{
+//			//GameModeReference->AdjustCamera();
+//			OurPlayerController->SetViewTarget(CameraTwo);
+//		}
+//		//const float SmoothBlendTime = 2.25f;
+//		GameModeReference->CamLoc.Z = GameModeReference->Distance + 512.0f;
+//		this->CameraTwo->SetActorLocation(GameModeReference->CamLoc);
+//		//OurPlayerController->SetViewTargetWithBlend(this->CameraTwo, SmoothBlendTime);
+//		OurPlayerController->SetViewTarget(this->CameraTwo);
+//	}
+//}
 
 void ACameraManager::TurnOffbFirstMapLoad()
 {
-	class UJumpyFrogsGameInstance* GameInstanceReference = (UJumpyFrogsGameInstance*)GetWorld()->GetGameInstance();
-	GameInstanceReference->bFirstMapLoad = false;
+	//class UJumpyFrogsGameInstance* GameInstanceReference = (UJumpyFrogsGameInstance*)GetWorld()->GetGameInstance();
+	//GameInstanceReference->bFirstMapLoad = false;
 }
 
 /*

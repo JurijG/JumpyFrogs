@@ -18,19 +18,21 @@ public:
 	// Called every frame
 	//virtual void Tick( float DeltaSeconds ) override;
 
-	UPROPERTY(EditAnywhere)
-	AActor* CameraOne;
+	//UPROPERTY(EditAnywhere)
+	//AActor* CameraOne;
 
-	UPROPERTY(EditAnywhere)
-	AActor* CameraTwo;
+	//UPROPERTY(EditAnywhere)
+	//AActor* CameraTwo;
 
-	UPROPERTY(EditAnywhere)
-	AActor* CameraThree;
-	UPROPERTY(EditAnywhere)
-	AActor* CameraSky;
+	//UPROPERTY(EditAnywhere)
+	//AActor* CameraThree;
+	//UPROPERTY(EditAnywhere)
+	//AActor* CameraSky;
 
 	float TimeToNextCameraChange;
-	void SetCameraAtStart();
+
+	//void SetCameraAtStart();
+	// 
 	//PROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = Gameplay)
 	//class AJumpyFrogsGameModeBase* GameModeReference;
 	//class UJumpyFrogsGameInstance* GameInstanceReference;

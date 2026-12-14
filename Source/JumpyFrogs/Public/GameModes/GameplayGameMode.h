@@ -1,19 +1,17 @@
-// Fill out your copyright notice in the Description page of Project Settings.
+// Copyright(c) 2011-2026 Jurij Gantar. All Rights Reserved.
 
 #pragma once
 
 #include "CoreMinimal.h"
-#include "GameFramework/GameModeBase.h"
-//#include "Engine/DataTable.h"
+#include "JumpyFrogsGameMode.h"
 #include "Interfaces/GameModeInterface.h"
-#include "JumpyFrogsGameMode.generated.h"
+#include "GameplayGameMode.generated.h"
 
 /**
  * 
  */
 
-
-//class UAnimMontage;
+ //class UAnimMontage;
 class ACameraManager;
 class AFrog;
 class AEmptySlot;
@@ -21,17 +19,15 @@ class UDataTable;
 //class FVector2D;
 
 UCLASS()
-class JUMPYFROGS_API AJumpyFrogsGameMode : public AGameModeBase, public IGameModeInterface
+class JUMPYFROGS_API AGameplayGameMode : public AJumpyFrogsGameMode, public IGameModeInterface
 {
 	GENERATED_BODY()
 
-public:
-	AJumpyFrogsGameMode();
+//public:
+	AGameplayGameMode();
 
-	
-	
 protected:
-	 
+
 	TWeakObjectPtr<UObject> NiagaraSpawnerWPtr;
 	// Store a reference to the Audio Player in GameModeBase
 	TWeakObjectPtr<UObject> AudioPlayerWPtr;
@@ -40,7 +36,7 @@ protected:
 	bool bBlockClicks;    //TODO: maybe move this to HUD?
 	bool bAchievementUnlocked;    //TODO: maybe move this to HUD?
 	int32 AchIndex;    //TODO: maybe move this to HUD?
-	
+
 	FVector PlayerLocation = FVector::ZeroVector;
 
 	bool IsNewAch = false;
@@ -58,12 +54,12 @@ protected:
 
 #pragma endregion
 
-	int32 CurrentLevel = 10; //  100 -> TESTLEVEL;
+	//int32 CurrentLevel = 10; //  100 -> TESTLEVEL;
 
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
 	//void SpawnFrogsShort();
-	void FirstSave();
+	//void FirstSave();
 	int32 FrogsRemaining = 0;
 	TArray <AActor*> FrogsArray;
 	TArray <AActor*> SlotsArray;
@@ -78,12 +74,13 @@ protected:
 #pragma endregion
 
 #pragma region SpawningLevels
-	
+
 	void AddFrog(FVector2D Pos);
 	void AddWizardFrog(FVector2D Pos);
 
 	void AddSlot(FVector2D Pos);
 
+	void LoadMainMenu_Implementation() override;
 	int32 GetScore_Implementation() const override;
 	TArray<bool> GetUnlockedArray_Implementation() const override;
 	TArray<int32> GetHighScoreArray_Implementation() const override;
@@ -95,7 +92,7 @@ protected:
 
 	bool IsMoveValidCheck_Implementation(const FVector Location);
 	void RemoveFrogAddSlot_Implementation(const FVector NewFrogLoc, const  FVector MiddleLoc);
-	
+
 	//void TeleportTheFrog(AActor* FrogToMove);
 	void TeleportTheFrog(AActor* FrogToMove, FVector MoveToLoc);
 	void FinishTeleport(AActor* FrogToMove);//, AActor* FrogShadow);
@@ -104,7 +101,7 @@ protected:
 	void SetupSplashEffect_Implementation(FVector SplashLoc);
 	void SpawnWaterSplash(FVector SplashLoc);
 	void ContinueGame();
-	void LoadLevel_Implementation(int32 LevelNumber);
+	void LoadLevel_Implementation();
 	void CastWizardFrogSpell_Implementation(AActor* WizardFrog);
 
 	void SpawnWaterSpell(AActor* FrogWizard);//, FVector MoveToLoc);
@@ -125,7 +122,7 @@ protected:
 
 	TArray<bool> AchievementsArray;
 	TArray <bool> UnlockedArray;
-	
+
 
 	uint8 Language; //TODO: rename 	int32 NumGemsCollected to something meaningfull..renamed to Language
 
@@ -138,17 +135,17 @@ protected:
 
 	//void SaveVarsAndLoadMap();
 
-	void SaveLoadData(FArchive& Ar, bool& bSoundOn, uint8& SaveDataInt32, TArray<bool>& SaveDataAchievementsArray, TArray<bool>& SaveDataUnlockedArray, TArray<int32>& SaveDataHighScoreArray);
+	//void SaveLoadData(FArchive& Ar, bool& bSoundOn, uint8& SaveDataInt32, TArray<bool>& SaveDataAchievementsArray, TArray<bool>& SaveDataUnlockedArray, TArray<int32>& SaveDataHighScoreArray);
 
-	bool SaveGameDataToFile();//const FString& FullFilePath); //, FBufferArchive& ToBinary);
+	//bool SaveGameDataToFile();//const FString& FullFilePath); //, FBufferArchive& ToBinary);
 
-	bool LoadGameDataFromFile(const FString& FullFilePath, bool& bSoundOn, uint8& SaveDataInt32, TArray<bool>& SaveDataAchievementsArray, TArray<bool>& SaveDataUnlockedArray, TArray<int32>& SaveDataHighScoreArray);
+	//bool LoadGameDataFromFile(const FString& FullFilePath, bool& bSoundOn, uint8& SaveDataInt32, TArray<bool>& SaveDataAchievementsArray, TArray<bool>& SaveDataUnlockedArray, TArray<int32>& SaveDataHighScoreArray);
 
 
-	void SaveGame();
-	void SaveGameQuick();
-	void SaveLanguage();
-	void ChkAchGlobal();
+	//void SaveGame();
+	//void SaveGameQuick();
+	//void SaveLanguage();
+	//void ChkAchGlobal();
 
 
 #pragma endregion
@@ -158,25 +155,14 @@ public:
 #pragma region Camera
 
 	//UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = Gameplay)
-	ACameraManager* CamDirector;
+	//ACameraManager* CamDirector;
 	//UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = JumpyFrogs)
-	bool bIsCameraHome;
+	/*bool bIsCameraHome;
 	FVector CamLoc;
-	float  Distance;
+	float  Distance;*/
 
 #pragma endregion
-
-#pragma region DeviceEvents
-	UPROPERTY()
-	class UApplicationLifecycleComponent* Lifecycle;
-	UFUNCTION(Category = "Jumpy Frogs")
-	void EnterBackground();
-	UFUNCTION(Category = "Jumpy Frogs")
-	void EnterForeground();
-#pragma endregion
-
 
 
 
 };
-

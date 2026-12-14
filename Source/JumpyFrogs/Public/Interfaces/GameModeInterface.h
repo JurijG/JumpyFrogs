@@ -30,7 +30,9 @@ public:
 	bool ShouldTeleport(FVector FrogLoc) const;*/
 
 	UFUNCTION(BlueprintNativeEvent)
-	void LoadLevel(int32 LevelNumber);
+	void LoadLevel();
+	UFUNCTION(BlueprintNativeEvent)
+	void LoadMainMenu();
 
 	UFUNCTION(BlueprintNativeEvent)
 	void FrogsTeleportOut(AActor* FrogWizard);

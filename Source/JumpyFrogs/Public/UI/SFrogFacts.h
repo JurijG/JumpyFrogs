@@ -6,7 +6,7 @@
 #include "SlateExtras.h"
 
 
-class AJumpyFrogsHUD;
+class AMainMenuHUD;
 /**
  * 
  */
@@ -36,13 +36,13 @@ protected:
 	
 	SLATE_BEGIN_ARGS(SFrogFacts) {}
 
-	SLATE_ARGUMENT(TWeakObjectPtr<AJumpyFrogsHUD>, OwningHUD)
+	SLATE_ARGUMENT(TWeakObjectPtr<AMainMenuHUD>, OwningHUD)
 
 	SLATE_END_ARGS()
 
 	void Construct(const FArguments& InArgs);
 
-	TWeakObjectPtr<AJumpyFrogsHUD> OwningHUD;
+	TWeakObjectPtr<AMainMenuHUD> OwningHUD;
 
 	
 	FMargin OffsetPadding;

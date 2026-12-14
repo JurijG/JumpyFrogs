@@ -6,7 +6,7 @@
 #include "Engine/Engine.h"
 #include "Engine/GameViewportClient.h"
 #include "UnrealClient.h"
-#include "JumpyFrogsGameState.h"
+#include "GameModes/JumpyFrogsGameState.h"
 
 #define LOCTEXT_NAMESPACE "FactsLibrary"
 
@@ -175,8 +175,9 @@ FVector2D SFrogFacts::GetScreenSize(FMargin& OutPadding)
 	
 	OutPadding = FMargin(0.f, 0.f, 0.f, 0.f);
 
-	FIntPoint ViewportSize; /* get viewport size */;
-	FVector2D CanvasSize;  /* get canvas size */;
+	FIntPoint ViewportSize = FIntPoint::ZeroValue; /* get viewport size */;
+	FVector2D CanvasSize = FVector2D::ZeroVector;  /* get canvas size */;
+
 	if (GEngine && GEngine->GameViewport)
 	{
 		if (UWorld* World = GEngine->GameViewport->GetWorld())
@@ -185,6 +186,8 @@ FVector2D SFrogFacts::GetScreenSize(FMargin& OutPadding)
 			{
 				CanvasSize = GameState->GetLastDrawCanvasSize();
 				
+
+
 			}
 		}
 		if (GEngine->GameViewport->Viewport)
