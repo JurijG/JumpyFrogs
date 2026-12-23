@@ -333,4 +333,5 @@ private:
 	TArray<FString> ScreenTexts;
 	TArray<FString> AchievTexts;
 
+	
 };

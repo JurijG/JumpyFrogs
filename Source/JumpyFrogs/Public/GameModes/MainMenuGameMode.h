@@ -11,7 +11,6 @@
  * 
  */
 
-
 class UJumpyFrogsSaveGame;
 UCLASS()
 class JUMPYFROGS_API AMainMenuGameMode : public AGameModeBase, public IMenuGameModeInterface
@@ -21,14 +20,11 @@ class JUMPYFROGS_API AMainMenuGameMode : public AGameModeBase, public IMenuGameM
 	AMainMenuGameMode();
 protected:
 	virtual void BeginPlay() override;
-	UFUNCTION()
-	bool LoadPlayerData();
-	UFUNCTION()
-	void SavePlayerData();
+	
 	
 
-	UPROPERTY()
-	TObjectPtr<UJumpyFrogsSaveGame> CurrentSaveGame;
+	/*UPROPERTY()
+	TObjectPtr<UJumpyFrogsSaveGame> CurrentSaveGame;*/
 
 private:
 	void LoadMap();

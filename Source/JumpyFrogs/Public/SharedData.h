@@ -19,6 +19,7 @@
 //};
 //
 
+
 class JUMPYFROGS_API SharedData
 {
 public:

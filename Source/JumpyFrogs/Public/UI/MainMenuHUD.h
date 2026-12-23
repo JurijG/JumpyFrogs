@@ -118,32 +118,28 @@ protected:
 	void LoadRatingLimits();
 	
 	
-	UDataTable* RatingStarsDT;
+	/*UDataTable* RatingStarsDT;
 	UDataTable* LibDataTable;
 	UDataTable* LibDataTableSlovenian;
 	UDataTable* LibDataTableChinese;
 	UDataTable* LibDataTableTrChinese;
 	UDataTable* ScreenTextDataTable;
-	UDataTable* AchDT;
+	UDataTable* AchDT;*/
 
 	TArray<FVector2D> Buttons;
-	TArray<FString> ScreenTexts;
-	TArray<FString> AchievTexts;
-
-	TArray <int32> HS2StarsLimitArray;
-	TArray <int32> HS3StarsLimitArray;
+	
 
 	FVector2D FlagUVPos = FVector2D::ZeroVector;
 
-	uint8 SelLang = 0;
-	int32 TipsIndex = 0;
+	
+	int32 FactIndex = 0;
 	int32 DeltaLevel = 0;
 	float FontScale = 1.4f;
 
 	void LoadLevel();
-	void LoadTextsAtStart();
-	void LoadScrOff();
-	void LoadTheTips();
+	//void LoadTextsAtStart();
+	//void LoadScrOff();
+	//void LoadTheTips();
 	void SaveLanguage();
 	void UpdateFrogFact();
 
@@ -174,8 +170,7 @@ private:
 
 	TSharedPtr<class SFrogFacts>  FrogFactsWidget;
 	TSharedPtr<class SWidget>  FrogFactsContainer;
-	TArray <FString> TheTipsArray;
-
+	
 	UPROPERTY() UFont* HUDFont; //placeholder to know which font is actively selected, used in DrawText function
 	UPROPERTY() UFont* JFont; //my jumpy frogs custom font
 	UPROPERTY() UFont* ChineseFont; //chinese font

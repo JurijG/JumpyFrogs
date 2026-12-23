@@ -895,72 +895,72 @@ void AJumpyFrogsHUD::TurnSoundOnOff()
 }
 
 
-
-void AJumpyFrogsHUD::LoadScreenTexts()
-{
-	UJumpyFrogsGameInstance* GI = (UJumpyFrogsGameInstance*)GetWorld()->GetGameInstance();
-	if (!GI)
-	{
-		return;
-	}
-	uint8 SelLang = GI->GetLanguage();
-
-	TArray<FScreenTextData*> ScrTextsList;
-
-	ScreenTextDataTable->GetAllRows<FScreenTextData>("Some Debug Message String if Fails", ScrTextsList);
-
-	ScreenTexts.Reset();
-	ScreenTexts.Add(ScrTextsList[SelLang]->LevelStr);
-	ScreenTexts.Add(ScrTextsList[SelLang]->FailedStr);
-	ScreenTexts.Add(ScrTextsList[SelLang]->CompleteStr);
-	ScreenTexts.Add(ScrTextsList[SelLang]->UnlockedStr);
-	ScreenTexts.Add(ScrTextsList[SelLang]->LevScoreStr);
-	ScreenTexts.Add(ScrTextsList[SelLang]->TimeBonStr);
-	ScreenTexts.Add(ScrTextsList[SelLang]->TotScoreStr);
-	ScreenTexts.Add(ScrTextsList[SelLang]->RatingStr);
-	ScreenTexts.Add(ScrTextsList[SelLang]->AchUnlockStr);
-	ScreenTexts.Add(ScrTextsList[SelLang]->TipUnlockStr);
-	ScreenTexts.Add(ScrTextsList[SelLang]->ResetStr);
-	ScreenTexts.Add(ScrTextsList[SelLang]->SureStr);
-	ScreenTexts.Add(ScrTextsList[SelLang]->BuyStr);
-	ScreenTexts.Add(ScrTextsList[SelLang]->Buy2Str);
-	ScreenTexts.Add(ScrTextsList[SelLang]->Buy3Str);
-	ScreenTexts.Add(ScrTextsList[SelLang]->BuyConfirm);
-	ScreenTexts.Add(ScrTextsList[SelLang]->BuyConfirm2);
-	ScreenTexts.Add(ScrTextsList[SelLang]->BuyConfirm3);
-	ScreenTexts.Add(ScrTextsList[SelLang]->RestorePurch);
-	ScreenTexts.Add(ScrTextsList[SelLang]->RestorePurch2);
-	ScreenTexts.Add(ScrTextsList[SelLang]->RestorePurch3);
-	ScreenTexts.Add(ScrTextsList[SelLang]->Price);
-	ScreenTexts.Add(ScrTextsList[SelLang]->Thanks);
-	ScreenTexts.Add(ScrTextsList[SelLang]->Failed);
-	ScreenTexts.Add(ScrTextsList[SelLang]->Failed2);
-	ScreenTexts.Add(ScrTextsList[SelLang]->Failed3);
-	ScreenTexts.Add(ScrTextsList[SelLang]->Restored);
-	ScreenTexts.Add(ScrTextsList[SelLang]->Wait);
-	ScreenTexts.Add(ScrTextsList[SelLang]->Askios);
-	ScreenTexts.Add(ScrTextsList[SelLang]->AskAndroid);
-
-	TArray<FAchText*> FAchTextsList;
-	AchDT->GetAllRows<FAchText>("Some Debug Message String if Fails", FAchTextsList);
-	AchievTexts.Reset();
-	AchievTexts.Add(FAchTextsList[SelLang]->First);
-	AchievTexts.Add(FAchTextsList[SelLang]->Second);
-	AchievTexts.Add(FAchTextsList[SelLang]->Third);
-	AchievTexts.Add(FAchTextsList[SelLang]->Fourth);
-	AchievTexts.Add(FAchTextsList[SelLang]->Fifth);
-	AchievTexts.Add(FAchTextsList[SelLang]->Sixth);
-	AchievTexts.Add(FAchTextsList[SelLang]->Seven);
-	AchievTexts.Add(FAchTextsList[SelLang]->Eight);
-	AchievTexts.Add(FAchTextsList[SelLang]->Nine);
-	AchievTexts.Add(FAchTextsList[SelLang]->Ten);
-	AchievTexts.Add(FAchTextsList[SelLang]->Eleven);
-	AchievTexts.Add(FAchTextsList[SelLang]->Twelwe);
-	AchievTexts.Add(FAchTextsList[SelLang]->Thirteen);
-	AchievTexts.Add(FAchTextsList[SelLang]->Fourteen);
-	AchievTexts.Add(FAchTextsList[SelLang]->Fifteen);
-	AchievTexts.Add(FAchTextsList[SelLang]->Sixteen);
-}
+//
+//void AJumpyFrogsHUD::LoadScreenTexts()
+//{
+//	UJumpyFrogsGameInstance* GI = (UJumpyFrogsGameInstance*)GetWorld()->GetGameInstance();
+//	if (!GI)
+//	{
+//		return;
+//	}
+//	uint8 SelLang = GI->GetLanguage();
+//
+//	TArray<FScreenTextData*> ScrTextsList;
+//
+//	ScreenTextDataTable->GetAllRows<FScreenTextData>("Some Debug Message String if Fails", ScrTextsList);
+//
+//	ScreenTexts.Reset();
+//	ScreenTexts.Add(ScrTextsList[SelLang]->LevelStr);
+//	ScreenTexts.Add(ScrTextsList[SelLang]->FailedStr);
+//	ScreenTexts.Add(ScrTextsList[SelLang]->CompleteStr);
+//	ScreenTexts.Add(ScrTextsList[SelLang]->UnlockedStr);
+//	ScreenTexts.Add(ScrTextsList[SelLang]->LevScoreStr);
+//	ScreenTexts.Add(ScrTextsList[SelLang]->TimeBonStr);
+//	ScreenTexts.Add(ScrTextsList[SelLang]->TotScoreStr);
+//	ScreenTexts.Add(ScrTextsList[SelLang]->RatingStr);
+//	ScreenTexts.Add(ScrTextsList[SelLang]->AchUnlockStr);
+//	ScreenTexts.Add(ScrTextsList[SelLang]->TipUnlockStr);
+//	ScreenTexts.Add(ScrTextsList[SelLang]->ResetStr);
+//	ScreenTexts.Add(ScrTextsList[SelLang]->SureStr);
+//	ScreenTexts.Add(ScrTextsList[SelLang]->BuyStr);
+//	ScreenTexts.Add(ScrTextsList[SelLang]->Buy2Str);
+//	ScreenTexts.Add(ScrTextsList[SelLang]->Buy3Str);
+//	ScreenTexts.Add(ScrTextsList[SelLang]->BuyConfirm);
+//	ScreenTexts.Add(ScrTextsList[SelLang]->BuyConfirm2);
+//	ScreenTexts.Add(ScrTextsList[SelLang]->BuyConfirm3);
+//	ScreenTexts.Add(ScrTextsList[SelLang]->RestorePurch);
+//	ScreenTexts.Add(ScrTextsList[SelLang]->RestorePurch2);
+//	ScreenTexts.Add(ScrTextsList[SelLang]->RestorePurch3);
+//	ScreenTexts.Add(ScrTextsList[SelLang]->Price);
+//	ScreenTexts.Add(ScrTextsList[SelLang]->Thanks);
+//	ScreenTexts.Add(ScrTextsList[SelLang]->Failed);
+//	ScreenTexts.Add(ScrTextsList[SelLang]->Failed2);
+//	ScreenTexts.Add(ScrTextsList[SelLang]->Failed3);
+//	ScreenTexts.Add(ScrTextsList[SelLang]->Restored);
+//	ScreenTexts.Add(ScrTextsList[SelLang]->Wait);
+//	ScreenTexts.Add(ScrTextsList[SelLang]->Askios);
+//	ScreenTexts.Add(ScrTextsList[SelLang]->AskAndroid);
+//
+//	TArray<FAchText*> FAchTextsList;
+//	AchDT->GetAllRows<FAchText>("Some Debug Message String if Fails", FAchTextsList);
+//	AchievTexts.Reset();
+//	AchievTexts.Add(FAchTextsList[SelLang]->First);
+//	AchievTexts.Add(FAchTextsList[SelLang]->Second);
+//	AchievTexts.Add(FAchTextsList[SelLang]->Third);
+//	AchievTexts.Add(FAchTextsList[SelLang]->Fourth);
+//	AchievTexts.Add(FAchTextsList[SelLang]->Fifth);
+//	AchievTexts.Add(FAchTextsList[SelLang]->Sixth);
+//	AchievTexts.Add(FAchTextsList[SelLang]->Seven);
+//	AchievTexts.Add(FAchTextsList[SelLang]->Eight);
+//	AchievTexts.Add(FAchTextsList[SelLang]->Nine);
+//	AchievTexts.Add(FAchTextsList[SelLang]->Ten);
+//	AchievTexts.Add(FAchTextsList[SelLang]->Eleven);
+//	AchievTexts.Add(FAchTextsList[SelLang]->Twelwe);
+//	AchievTexts.Add(FAchTextsList[SelLang]->Thirteen);
+//	AchievTexts.Add(FAchTextsList[SelLang]->Fourteen);
+//	AchievTexts.Add(FAchTextsList[SelLang]->Fifteen);
+//	AchievTexts.Add(FAchTextsList[SelLang]->Sixteen);
+//}
 
 //void AJumpyFrogsHUD::StartGame(uint8 InCurrentLevel)
 //{

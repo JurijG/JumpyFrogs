@@ -16,6 +16,7 @@ class ACameraManager;
 class AFrog;
 class AEmptySlot;
 class UDataTable;
+//class UJumpyFrogsSaveGame;
 //class FVector2D;
 
 UCLASS()
@@ -27,6 +28,13 @@ class JUMPYFROGS_API AGameplayGameMode : public AJumpyFrogsGameMode, public IGam
 	AGameplayGameMode();
 
 protected:
+
+	//UFUNCTION()
+	//void SavePlayerData();
+
+	/*UPROPERTY()
+	TObjectPtr<UJumpyFrogsSaveGame> CurrentSaveGame;*/
+
 
 	TWeakObjectPtr<UObject> NiagaraSpawnerWPtr;
 	// Store a reference to the Audio Player in GameModeBase

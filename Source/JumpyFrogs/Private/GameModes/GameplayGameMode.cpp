@@ -14,7 +14,7 @@
 //#include "Actors/LilyPads.h"
 #include "Actors/EmptySlot.h"
 #include "Actors/Water.h"
-#include "GameInstances/JumpyFrogsGameInstance.h"
+//#include "GameInstances/JumpyFrogsGameInstance.h"
 
 #include "HAL/PlatformFilemanager.h"
 #include "Serialization/BufferArchive.h"
@@ -30,6 +30,10 @@
 #include "Effects/NiagaraSpawner.h"
 #include "Engine/DataTable.h"
 
+#include "Data/JumpyFrogsSaveGame.h"
+
+#include "Data/JumpyFrogsConstants.h"
+#include "Interfaces/JumpyFrogsGameInstanceInterface.h"
 //#include "Actors/TeleportShadowGhost.h"
 
 //#include "Actors/EmptySlot.h"
@@ -97,22 +101,8 @@ AGameplayGameMode::AGameplayGameMode()
 }
 void AGameplayGameMode::BeginPlay()
 {
-	UJumpyFrogsGameInstance* GI = Cast<UJumpyFrogsGameInstance>(GetWorld()->GetGameInstance());
-	if (GI) {
-
-		//Level = GI->Level;
-		SpawnFrogsAndProps();
-		ContinueGame();
-		/*FTimerHandle chr6;
-		GetWorld()->GetTimerManager().SetTimer(chr6, this, &AGameplayGameMode::SpawnFrogsShort, 0.01f, false);*/
-	}
-
-	/*else if (!GI)
-	{
-		UE_LOG(LogTemp, Warning, TEXT("Failed To Cast/Load GameInstance in BeginPlay"));
-	}*/
-
-
+	SpawnFrogsAndProps();
+	ContinueGame();
 	//spawn NiagaraParticleSpawner and AudioPlayer classes:
 	if (ANiagaraSpawner* NiagaraSpawner = GetWorld()->SpawnActor<ANiagaraSpawner>(FVector(0.0f, 0.0f, 2000.0f), FRotator::ZeroRotator))
 	{
@@ -457,67 +447,74 @@ void AGameplayGameMode::RemoveFrogsAndAddSlots_Implementation(FVector SelectedFr
 }
 void AGameplayGameMode::SpawnFrogsAndProps()
 {
-	UJumpyFrogsGameInstance* GI = Cast<UJumpyFrogsGameInstance>(GetWorld()->GetGameInstance());
-	int32 Level = GI->GetCurrentLevel();
-	//Level = 100;
-	TArray<FLevelsDataList*> SpawnLevelsList;
-	TArray<FTelAndBombsDataList*> TelAndBombsList;
-	SpawnLevelsDT->GetAllRows<FLevelsDataList>("Some Debug Message String if Fails", SpawnLevelsList);
-	TelAndBombsDT->GetAllRows<FTelAndBombsDataList>("Some Debug Message String if Fails", TelAndBombsList);
-
-	FrogsRemaining = SpawnLevelsList[Level]->FrogsList;
-
-	//ALilyPads* LilyPadsObject = GetWorld()->SpawnActor<ALilyPads>(FVector(0.0f, 0.0f, 0.0f), FRotator::ZeroRotator);
-	////LilyPadsObject->ReApplyStaticMesh(LilyPadsMeshNumList[Level]);
-	//LilyPadsObject->ReApplyStaticMesh(SpawnLevelsList[Level]->LilyPadsMeshNumList);
-	//LilyPadsObject->ReApplyStaticMesh(5);
-
-	ALilyPad* LilyPads = GetWorld()->SpawnActor<ALilyPad>(FVector(0.0f, 0.0f, 0.0f), FRotator::ZeroRotator);
-
-	int32 iMax; int32 deltai = 0;
-	if (Level > 200)
+	//UJumpyFrogsGameInstance* GI = Cast<UJumpyFrogsGameInstance>(GetWorld()->GetGameInstance());
+	
+	if (UObject* GI = (UObject*)GetWorld()->GetGameInstance())
 	{
-		//deltai = NumOfBombsList[Level - 200];
-		deltai = TelAndBombsList[Level - 100]->NumOfBombsList;
-		iMax = deltai;
-		for (int32 i = 0; i < iMax; i++)
+		if (GI->Implements<UJumpyFrogsGameInstanceInterface>())
 		{
-			//AddFrog(LevelsList[Level][i]);
-			AddWizardFrog(SpawnLevelsList[Level]->Level[i]);
-			LilyPads->AddLilyPad(SpawnLevelsList[Level]->Level[i]);
-			//FrogsArray[i]->bWizardFrog = true;
-		}
-		//LilyPads->SpawnLilyPads(SpawnLevelsList);
-	}
-	iMax = FrogsRemaining;
-	for (int32 i = 0 + deltai; i < iMax; i++)
-	{
-		//AddFrog(LevelsList[Level][i]);
-		AddFrog(SpawnLevelsList[Level]->Level[i]);
-		LilyPads->AddLilyPad(SpawnLevelsList[Level]->Level[i]);
-	}
-	//then we spawn empty slots based on remaining number of vectors in the LevelsList 
-	//iMax = LevelsList[Level].Num();
-	iMax = SpawnLevelsList[Level]->Level.Num();
-	for (int32 i = FrogsRemaining; i < iMax; i++)
-	{
-		AddSlot(SpawnLevelsList[Level]->Level[i]);
-		LilyPads->AddLilyPad(SpawnLevelsList[Level]->Level[i]);
-	}
-	//now we spawn the teleporters if there are any
-	if (Level > 100)
-	{
-		//int32 TelNmb = TeleportersList[Level - 100].Num() / 4;
-		int32 TelNmb = TelAndBombsList[Level - 100]->TeleportersList.Num() / 4;
-		for (int32 i = 0; i < TelNmb; i++)
-		{
-			//TheTeleportersArray.Add(GetWorld()->SpawnActor<ATeleporter>(TeleportersList[Level - 100][i * 4], Rot));
-			//TheTeleportersArray[i]->RepositionTeleportersAndApplyMaterial(TelDataList[Level - 100][i * 3], TelDataList[Level - 100][i * 3 + 1], TeleportersList[Level - 100][i * 4 + 1], (int32)TelDataList[Level - 100][i * 3 + 2], TeleportersList[Level - 100][i * 4 + 2], TeleportersList[Level - 100][i * 4 + 3]);
-			TeleportersArray.Add(GetWorld()->SpawnActor<ATeleporter>(TelAndBombsList[Level - 100]->TeleportersList[i * 4], FRotator::ZeroRotator));
-			//TheTeleportersArray[i]->RepositionTeleportersAndApplyMaterial(TelAndBombsList[Level - 100]->TelDataList[i * 3], TelAndBombsList[Level - 100]->TelDataList[i * 3 + 1], TelAndBombsList[Level - 100]->TeleportersList[i * 4 + 1], (int32)TelAndBombsList[Level - 100]->TelDataList[i * 3 + 2], TelAndBombsList[Level - 100]->TeleportersList[i * 4 + 2], TelAndBombsList[Level - 100]->TeleportersList[i * 4 + 3]);
-			if (ATeleporter* Tel = Cast<ATeleporter>(TeleportersArray[i]))
+			const int32 Level = IJumpyFrogsGameInstanceInterface::Execute_GetCurrentLevel(GI);
+			//Level = 100;
+			TArray<FLevelsDataList*> SpawnLevelsList;
+			TArray<FTelAndBombsDataList*> TelAndBombsList;
+			SpawnLevelsDT->GetAllRows<FLevelsDataList>("Some Debug Message String if Fails", SpawnLevelsList);
+			TelAndBombsDT->GetAllRows<FTelAndBombsDataList>("Some Debug Message String if Fails", TelAndBombsList);
+
+			FrogsRemaining = SpawnLevelsList[Level]->FrogsList;
+
+			//ALilyPads* LilyPadsObject = GetWorld()->SpawnActor<ALilyPads>(FVector(0.0f, 0.0f, 0.0f), FRotator::ZeroRotator);
+			////LilyPadsObject->ReApplyStaticMesh(LilyPadsMeshNumList[Level]);
+			//LilyPadsObject->ReApplyStaticMesh(SpawnLevelsList[Level]->LilyPadsMeshNumList);
+			//LilyPadsObject->ReApplyStaticMesh(5);
+
+			ALilyPad* LilyPads = GetWorld()->SpawnActor<ALilyPad>(FVector(0.0f, 0.0f, 0.0f), FRotator::ZeroRotator);
+
+			int32 iMax; int32 deltai = 0;
+			if (Level > 200)
 			{
-				Tel->RepositionTeleportersAndApplyMaterial(TelAndBombsList[Level - 100]->TelDataList[i * 3], TelAndBombsList[Level - 100]->TelDataList[i * 3 + 1], TelAndBombsList[Level - 100]->TeleportersList[i * 4 + 1], (int32)TelAndBombsList[Level - 100]->TelDataList[i * 3 + 2], TelAndBombsList[Level - 100]->TeleportersList[i * 4 + 2], TelAndBombsList[Level - 100]->TeleportersList[i * 4 + 3]);
+				//deltai = NumOfBombsList[Level - 200];
+				deltai = TelAndBombsList[Level - 100]->NumOfBombsList;
+				iMax = deltai;
+				for (int32 i = 0; i < iMax; i++)
+				{
+					//AddFrog(LevelsList[Level][i]);
+					AddWizardFrog(SpawnLevelsList[Level]->Level[i]);
+					LilyPads->AddLilyPad(SpawnLevelsList[Level]->Level[i]);
+					//FrogsArray[i]->bWizardFrog = true;
+				}
+				//LilyPads->SpawnLilyPads(SpawnLevelsList);
+			}
+			iMax = FrogsRemaining;
+			for (int32 i = 0 + deltai; i < iMax; i++)
+			{
+				//AddFrog(LevelsList[Level][i]);
+				AddFrog(SpawnLevelsList[Level]->Level[i]);
+				LilyPads->AddLilyPad(SpawnLevelsList[Level]->Level[i]);
+			}
+			//then we spawn empty slots based on remaining number of vectors in the LevelsList 
+			//iMax = LevelsList[Level].Num();
+			iMax = SpawnLevelsList[Level]->Level.Num();
+			for (int32 i = FrogsRemaining; i < iMax; i++)
+			{
+				AddSlot(SpawnLevelsList[Level]->Level[i]);
+				LilyPads->AddLilyPad(SpawnLevelsList[Level]->Level[i]);
+			}
+			//now we spawn the teleporters if there are any
+			if (Level > 100)
+			{
+				//int32 TelNmb = TeleportersList[Level - 100].Num() / 4;
+				int32 TelNmb = TelAndBombsList[Level - 100]->TeleportersList.Num() / 4;
+				for (int32 i = 0; i < TelNmb; i++)
+				{
+					//TheTeleportersArray.Add(GetWorld()->SpawnActor<ATeleporter>(TeleportersList[Level - 100][i * 4], Rot));
+					//TheTeleportersArray[i]->RepositionTeleportersAndApplyMaterial(TelDataList[Level - 100][i * 3], TelDataList[Level - 100][i * 3 + 1], TeleportersList[Level - 100][i * 4 + 1], (int32)TelDataList[Level - 100][i * 3 + 2], TeleportersList[Level - 100][i * 4 + 2], TeleportersList[Level - 100][i * 4 + 3]);
+					TeleportersArray.Add(GetWorld()->SpawnActor<ATeleporter>(TelAndBombsList[Level - 100]->TeleportersList[i * 4], FRotator::ZeroRotator));
+					//TheTeleportersArray[i]->RepositionTeleportersAndApplyMaterial(TelAndBombsList[Level - 100]->TelDataList[i * 3], TelAndBombsList[Level - 100]->TelDataList[i * 3 + 1], TelAndBombsList[Level - 100]->TeleportersList[i * 4 + 1], (int32)TelAndBombsList[Level - 100]->TelDataList[i * 3 + 2], TelAndBombsList[Level - 100]->TeleportersList[i * 4 + 2], TelAndBombsList[Level - 100]->TeleportersList[i * 4 + 3]);
+					if (ATeleporter* Tel = Cast<ATeleporter>(TeleportersArray[i]))
+					{
+						Tel->RepositionTeleportersAndApplyMaterial(TelAndBombsList[Level - 100]->TelDataList[i * 3], TelAndBombsList[Level - 100]->TelDataList[i * 3 + 1], TelAndBombsList[Level - 100]->TeleportersList[i * 4 + 1], (int32)TelAndBombsList[Level - 100]->TelDataList[i * 3 + 2], TelAndBombsList[Level - 100]->TeleportersList[i * 4 + 2], TelAndBombsList[Level - 100]->TeleportersList[i * 4 + 3]);
+					}
+				}
 			}
 		}
 	}
@@ -528,13 +525,13 @@ void AGameplayGameMode::SpawnFrogsAndProps()
 
 void AGameplayGameMode::ResetGameData()
 {
-	for (int32 i = 0; i < 321; ++i)
+	for (int32 i = 0; i < JumpyFrogs::MaxLevels + 1; ++i)
 	{
 		HighScoreArray[i] = 0; //Set all levels highscore to 0, then we load in if savefile exists
 	}
 
 	UnlockedArray[0] = false;
-	for (int32 i = 1; i < 321; ++i)
+	for (int32 i = 1; i < JumpyFrogs::MaxLevels + 1; ++i)
 	{
 		UnlockedArray[i] = true; //change to true to make save system work properly
 	}
@@ -646,7 +643,7 @@ TArray<AActor*> AGameplayGameMode::GetFrogsInRadius(const FVector& Center, float
 
 void AGameplayGameMode::LoadMap()
 {
-	UJumpyFrogsGameInstance* GI = (UJumpyFrogsGameInstance*)GetWorld()->GetGameInstance();
+	/*UJumpyFrogsGameInstance* GI = (UJumpyFrogsGameInstance*)GetWorld()->GetGameInstance();
 	int32 Level = 1;
 	if (GI)
 	{
@@ -662,6 +659,28 @@ void AGameplayGameMode::LoadMap()
 	else
 	{
 		UE_LOG(LogTemp, Warning, TEXT("LoadMap()->UJumpyFrogsGameInstance is not valid!"));
+	}*/
+	if (UObject* GI = (UObject*)GetWorld()->GetGameInstance())
+	{
+		if (GI->Implements<UJumpyFrogsGameInstanceInterface>())
+		{
+			//if (!IJumpyFrogsGameInstanceInterface::Execute_LoadPlayerData(GI))
+			//UJumpyFrogsGameInstance* GI = (UJumpyFrogsGameInstance*)GetWorld()->GetGameInstance();
+			IJumpyFrogsGameInstanceInterface::Execute_LoadPlayerData(GI);
+			int32 Level = 1;
+			Level = 1;
+			TArray<FLevelsDataList*> SpawnLevelsList;
+			//TArray<FTelAndBombsDataList*> TelAndBombsList;
+			SpawnLevelsDT->GetAllRows<FLevelsDataList>("Some Debug Message String if Fails", SpawnLevelsList);
+			//TelAndBombsDT->GetAllRows<FTelAndBombsDataList>("Some Debug Message String if Fails", TelAndBombsList);
+			UE_LOG(LogTemp, Warning, TEXT("LOAD LEVEL: %s"), *FString::FromInt(Level));
+			UGameplayStatics::OpenLevel(this, FName(*(GetWorld()->GetName())), false);
+
+		}
+		else
+		{
+			UE_LOG(LogTemp, Warning, TEXT("LoadMap()->UJumpyFrogsGameInstance is not valid!"));
+		}
 	}
 }
 //	UGameplayStatics::OpenLevel(this, FName(*(GetWorld()->GetName())), false);
@@ -689,3 +708,29 @@ void AGameplayGameMode::SetNiagaraSpawnerWPtr()
 		UE_LOG(LogTemp, Warning, TEXT("SetNiagaraSpawnerWPtr() Called"));
 	}
 }
+//
+//void AGameplayGameMode::SavePlayerData()
+//{
+//	TObjectPtr<UJumpyFrogsSaveGame> CurrentSaveGame = Cast<UJumpyFrogsSaveGame>(UGameplayStatics::CreateSaveGameObject(UJumpyFrogsSaveGame::StaticClass()));
+//	
+//	if (CurrentSaveGame)
+//	{
+//		UJumpyFrogsGameInstance* GI = Cast<UJumpyFrogsGameInstance>(GetWorld()->GetGameInstance());
+//		if (!GI) return;
+//
+//		GI->SetSaveCount(CurrentSaveGame->SaveCount + 1);
+//		GI->SetLastSaveTime(FDateTime::UtcNow());  //FDateTime::Now(); /#include "CoreMinimal.h"
+//
+//		CurrentSaveGame->SaveVersion = JumpyFrogs::SaveVersion;
+//		CurrentSaveGame->SaveCount = GI->GetSaveCount();
+//		CurrentSaveGame->LastSaveTime = GI->GetLastSaveTime();
+//
+//		CurrentSaveGame->bSoundOn = GI->GetIsSoundOn();
+//		CurrentSaveGame->Language = GI->GetLanguage();
+//		CurrentSaveGame->AchievementsArray = GI->GetAchievementsArray();
+//		CurrentSaveGame->UnlockedArray = GI->GetUnlockedArray();
+//		CurrentSaveGame->HighScoreArray = GI->GetHighScoreArray();
+//		
+//		UGameplayStatics::SaveGameToSlot(CurrentSaveGame, TEXT("JumpyFrogsSave"), 0);
+//	}
+//}

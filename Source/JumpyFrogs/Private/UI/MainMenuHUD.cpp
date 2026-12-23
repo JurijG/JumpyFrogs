@@ -14,8 +14,10 @@
 
 #include "Blueprint/UserWidget.h"
 #include "UI/SFrogFacts.h"
+//#include "GameInstances/JumpyFrogsGameInstance.h"
+#include "Interfaces/JumpyFrogsGameInstanceInterface.h"
 
-#include "GameInstances/JumpyFrogsGameInstance.h"
+#include "Data/GameplayEnums.h"
 //#include "GameInstances/JumpyFrogsGameInstance.h"
 
 AMainMenuHUD::AMainMenuHUD()
@@ -43,13 +45,13 @@ AMainMenuHUD::AMainMenuHUD()
     {
         //ConstructorHelpers::FObjectFinder<UTexture2D> MainMenuTexture_Obj;
 		// --- DataTables ---
-		ConstructorHelpers::FObjectFinder<UDataTable> RatingStarsDT_Obj;
+	/*	ConstructorHelpers::FObjectFinder<UDataTable> RatingStarsDT_Obj;
 		ConstructorHelpers::FObjectFinder<UDataTable> LibDataTable_Obj;
 		ConstructorHelpers::FObjectFinder<UDataTable> LibDataTableSlovenian_Obj;
 		ConstructorHelpers::FObjectFinder<UDataTable> LibDataTableChinese_Obj;
 		ConstructorHelpers::FObjectFinder<UDataTable> LibDataTableTrChinese_Obj;
 		ConstructorHelpers::FObjectFinder<UDataTable> ScreenTextDataTable_Obj;
-		ConstructorHelpers::FObjectFinder<UDataTable> AchDT_Obj;
+		ConstructorHelpers::FObjectFinder<UDataTable> AchDT_Obj;*/
 
 		// --- Fonts ---
 		ConstructorHelpers::FObjectFinder<UFont> JFont_Obj;
@@ -81,15 +83,15 @@ AMainMenuHUD::AMainMenuHUD()
 
 
         FConstructorStatics()
-			: RatingStarsDT_Obj(TEXT("/Game/DataTables/RatingStarsDT"))
+			/*: RatingStarsDT_Obj(TEXT("/Game/DataTables/RatingStarsDT"))
 			, LibDataTable_Obj(TEXT("/Game/DataTables/LibraryDataTable"))
 			, LibDataTableSlovenian_Obj(TEXT("/Game/DataTables/SlovenianLibDT"))
 			, LibDataTableChinese_Obj(TEXT("/Game/DataTables/Chinese_LibDT"))
 			, LibDataTableTrChinese_Obj(TEXT("/Game/DataTables/TraditionalChinese_LibDT"))
 			, ScreenTextDataTable_Obj(TEXT("/Game/DataTables/ScreenTextDataTable"))
-			, AchDT_Obj(TEXT("/Game/DataTables/AchDataTable"))
+			, AchDT_Obj(TEXT("/Game/DataTables/AchDataTable"))*/
 
-			, JFont_Obj(TEXT("/Game/UI/JFont_Font"))
+			: JFont_Obj(TEXT("/Game/UI/JFont_Font"))
 			, ChineseFont_Obj(TEXT("/Game/UI/DroidSansFallback_Font"))
 
 			, Achievements_Obj(TEXT("/Game/UI/Textures/Achievements.Achievements"))
@@ -119,13 +121,13 @@ AMainMenuHUD::AMainMenuHUD()
     static FConstructorStatics ConstructorStatics;
 
 	// Assign (no null checks needed if you're confident paths are valid)
-	RatingStarsDT = ConstructorStatics.RatingStarsDT_Obj.Object;
-	LibDataTable = ConstructorStatics.LibDataTable_Obj.Object;
-	LibDataTableSlovenian = ConstructorStatics.LibDataTableSlovenian_Obj.Object;
-	LibDataTableChinese = ConstructorStatics.LibDataTableChinese_Obj.Object;
-	LibDataTableTrChinese = ConstructorStatics.LibDataTableTrChinese_Obj.Object;
-	ScreenTextDataTable = ConstructorStatics.ScreenTextDataTable_Obj.Object;
-	AchDT = ConstructorStatics.AchDT_Obj.Object;
+	//RatingStarsDT = ConstructorStatics.RatingStarsDT_Obj.Object;
+	//LibDataTable = ConstructorStatics.LibDataTable_Obj.Object;
+	//LibDataTableSlovenian = ConstructorStatics.LibDataTableSlovenian_Obj.Object;
+	//LibDataTableChinese = ConstructorStatics.LibDataTableChinese_Obj.Object;
+	//LibDataTableTrChinese = ConstructorStatics.LibDataTableTrChinese_Obj.Object;
+	//ScreenTextDataTable = ConstructorStatics.ScreenTextDataTable_Obj.Object;
+	//AchDT = ConstructorStatics.AchDT_Obj.Object;
 
 	JFont = ConstructorStatics.JFont_Obj.Object;
 	ChineseFont = ConstructorStatics.ChineseFont_Obj.Object;
@@ -157,8 +159,8 @@ AMainMenuHUD::AMainMenuHUD()
 void AMainMenuHUD::BeginPlay()
 {
 	Super::BeginPlay();
-	FTimerHandle LoadTextsAtStartTimer;
-	GetWorld()->GetTimerManager().SetTimer(LoadTextsAtStartTimer, this, &AMainMenuHUD::LoadTextsAtStart, 0.4f, false);
+	//FTimerHandle LoadTextsAtStartTimer;
+	//GetWorld()->GetTimerManager().SetTimer(LoadTextsAtStartTimer, this, &AMainMenuHUD::LoadTextsAtStart, 0.4f, false);
 
 }
 void AMainMenuHUD::DrawHUD()
@@ -171,8 +173,8 @@ void AMainMenuHUD::DrawHUD()
 	
 	FVector2D BoxTexSize = FVector2D(SD.X / 16 * 10 / 6, SD.X / 16 * 10 / 6);
 
-	UJumpyFrogsGameInstance* GI = Cast<UJumpyFrogsGameInstance>(GetWorld()->GetGameInstance());
-	if (!GI) return;
+	//UJumpyFrogsGameInstance* GI = Cast<UJumpyFrogsGameInstance>(GetWorld()->GetGameInstance());
+	//if (!GI) return;
 	
 	//AddHitBox(FVector2D(0.0f, 0.0f), SD, "EmptyHitBox", false); //empty hit box so we dont click anything in the level
 
@@ -338,30 +340,36 @@ void AMainMenuHUD::DrawHUD()
 
 		AddHitBox(FVector2D(float(SD.X / 4), float(SD.X / 8)), BoxTexSize, "Classic", false);
 
-		if (GI->GetUnlockedArray()[100]) //if unlocked (false means its unlocked)
+		if (UObject* GI = (UObject*)GetWorld()->GetGameInstance())
 		{
-			DrawTexture(LockTexture, float((SD.X / 2) + (SD.X / 8)) - BoxTexSize.Y / 2, float(SD.X / 7.3f), BoxTexSize.Y, BoxTexSize.Y, 0.0f, 0.0f, 1.0f, 1.0f);
-		}
-		else //draw lock texture
-		{
-			AddHitBox(FVector2D(float(SD.X / 2), float(SD.X / 8)), BoxTexSize, "Teleporters", false);
-		}
-		if (GI->GetUnlockedArray()[200])  //if unlocked
-		{
-			DrawTexture(LockTexture, float((SD.X / 4) + (SD.X / 8)) - BoxTexSize.Y / 2, float(SD.X / 8 + SD.X / 8 * 1.49f), BoxTexSize.Y, BoxTexSize.Y, 0.0f, 0.0f, 1.0f, 1.0f);
-			//AddHitBox(FVector2D(float(SD.X / 4), float(SD.X / 8)), BoxTexSize, "WizardLevels", false);
-		}
-		else //draw lock texture
-		{
-			AddHitBox(FVector2D(float(SD.X / 4), float(SD.X / 8 + SD.X / 8 * 1.5f)), BoxTexSize, "Wizards", false);
-		}
-		if (GI->GetUnlockedArray()[300])  //if unlocked
-		{
-			DrawTexture(LockTexture, float((SD.X / 2) + (SD.X / 8)) - BoxTexSize.Y / 2, float(SD.X / 8 + SD.X / 8 * 1.49f), BoxTexSize.Y, BoxTexSize.Y, 0.0f, 0.0f, 1.0f, 1.0f);
-		}
-		else
-		{
-			AddHitBox(FVector2D(float(SD.X / 2), float(SD.X / 8 + SD.X / 8 * 1.5f)), BoxTexSize, "TeleportWizards", false);
+			if (GI->Implements<UJumpyFrogsGameInstanceInterface>())
+			{
+				if (!IJumpyFrogsGameInstanceInterface::Execute_IsLevelUnlocked(GI, 100)) 
+				{
+					DrawTexture(LockTexture, float((SD.X / 2) + (SD.X / 8)) - BoxTexSize.Y / 2, float(SD.X / 7.3f), BoxTexSize.Y, BoxTexSize.Y, 0.0f, 0.0f, 1.0f, 1.0f);
+				}
+				else //draw lock texture
+				{
+					AddHitBox(FVector2D(float(SD.X / 2), float(SD.X / 8)), BoxTexSize, "Teleporters", false);
+				}
+				if (!IJumpyFrogsGameInstanceInterface::Execute_IsLevelUnlocked(GI, 200))  //if unlocked
+				{
+					DrawTexture(LockTexture, float((SD.X / 4) + (SD.X / 8)) - BoxTexSize.Y / 2, float(SD.X / 8 + SD.X / 8 * 1.49f), BoxTexSize.Y, BoxTexSize.Y, 0.0f, 0.0f, 1.0f, 1.0f);
+					//AddHitBox(FVector2D(float(SD.X / 4), float(SD.X / 8)), BoxTexSize, "WizardLevels", false);
+				}
+				else //draw lock texture
+				{
+					AddHitBox(FVector2D(float(SD.X / 4), float(SD.X / 8 + SD.X / 8 * 1.5f)), BoxTexSize, "Wizards", false);
+				}
+				if (!IJumpyFrogsGameInstanceInterface::Execute_IsLevelUnlocked(GI, 300))  //if unlocked
+				{
+					DrawTexture(LockTexture, float((SD.X / 2) + (SD.X / 8)) - BoxTexSize.Y / 2, float(SD.X / 8 + SD.X / 8 * 1.49f), BoxTexSize.Y, BoxTexSize.Y, 0.0f, 0.0f, 1.0f, 1.0f);
+				}
+				else
+				{
+					AddHitBox(FVector2D(float(SD.X / 2), float(SD.X / 8 + SD.X / 8 * 1.5f)), BoxTexSize, "TeleportWizards", false);
+				}
+			}
 		}
 	}
 #pragma endregion DrawLevelTypes
@@ -388,35 +396,44 @@ void AMainMenuHUD::DrawHUD()
 			float PosX = SD.X / 4;
 			float PosY = SD.X / 8;
 
-			for (int32 i = 1; i < 13; ++i)
+			if (UObject* GI = (UObject*)GetWorld()->GetGameInstance())
 			{
-				if (GI->GetUnlockedArray()[i + DeltaLevel - 1])
+				if (GI->Implements<UJumpyFrogsGameInstanceInterface>())
 				{
-					DrawTexture(LockTexture, PosX, PosY, BoxTexSize.X, BoxTexSize.Y, 0.0f, 0.0f, 1.0f, 1.0f);
-				}
-				else
-				{
-					if (GI->GetHighScoreArray()[i + DeltaLevel - 1] >= HS3StarsLimitArray[i + DeltaLevel])
+					for (int32 i = 1; i < 13; ++i)
 					{
-						DrawTexture(Stars, PosX + BoxTexSize.X * 0.125, PosY + BoxTexSize.X * 0.65f, BoxTexSize.X * 0.75f, BoxTexSize.Y * 0.25f, 0.0f, 0.0f, 1.0f, 0.333333f);
-					}
-					else if (GI->GetHighScoreArray()[i + DeltaLevel - 1] >= HS2StarsLimitArray[i + DeltaLevel])
-					{
-						DrawTexture(Stars, PosX + BoxTexSize.X * 0.125, PosY + BoxTexSize.X * 0.65f, BoxTexSize.X * 0.75f, BoxTexSize.Y * 0.25f, 0.0f, 0.333333f, 1.0f, 0.333333f);
-					}
-					else if (GI->GetHighScoreArray()[i + DeltaLevel - 1] > 100)
-					{
-						DrawTexture(Stars, PosX + BoxTexSize.X * 0.125, PosY + BoxTexSize.X * 0.65f, BoxTexSize.X * 0.75f, BoxTexSize.Y * 0.25f, 0.0f, 0.666666f, 1.0f, 0.333333f);
-					}
+						if (!IJumpyFrogsGameInstanceInterface::Execute_IsLevelUnlocked(GI, i + DeltaLevel - 1))
+						{
+							DrawTexture(LockTexture, PosX, PosY, BoxTexSize.X, BoxTexSize.Y, 0.0f, 0.0f, 1.0f, 1.0f);
+						}
+						else
+						{
+							const int32 LevelHighScore = IJumpyFrogsGameInstanceInterface::Execute_GetLevelHighScore(GI, i + DeltaLevel - 1);
+							if (LevelHighScore >= IJumpyFrogsGameInstanceInterface::Execute_GetThreeStarLimit(GI, i + DeltaLevel))
+							{
+								DrawTexture(Stars, PosX + BoxTexSize.X * 0.125, PosY + BoxTexSize.X * 0.65f, BoxTexSize.X * 0.75f, BoxTexSize.Y * 0.25f, 0.0f, 0.0f, 1.0f, 0.333333f);
+							}
+							else if (LevelHighScore >= IJumpyFrogsGameInstanceInterface::Execute_GetTwoStarLimit(GI, i + DeltaLevel))
+							{
+								DrawTexture(Stars, PosX + BoxTexSize.X * 0.125, PosY + BoxTexSize.X * 0.65f, BoxTexSize.X * 0.75f, BoxTexSize.Y * 0.25f, 0.0f, 0.333333f, 1.0f, 0.333333f);
+							}
+							else if (LevelHighScore > 100)
+							{
+								DrawTexture(Stars, PosX + BoxTexSize.X * 0.125, PosY + BoxTexSize.X * 0.65f, BoxTexSize.X * 0.75f, BoxTexSize.Y * 0.25f, 0.0f, 0.666666f, 1.0f, 0.333333f);
+							}
 
-					AddHitBox(FVector2D(PosX, PosY), BoxTexSize, FName(*FString::FromInt(i)), false);
+							AddHitBox(FVector2D(PosX, PosY), BoxTexSize, FName(*FString::FromInt(i)), false);
+						}
+						PosX += BoxTexSize.X;
+						if (PosX > (SD.X / 4 + BoxTexSize.X * 3))
+						{
+							PosY += BoxTexSize.X;
+							PosX = SD.X / 4;
+						}
+					}
 				}
-				PosX += BoxTexSize.X;
-				if (PosX > (SD.X / 4 + BoxTexSize.X * 3))
-				{
-					PosY += BoxTexSize.X;
-					PosX = SD.X / 4;
-				}
+
+				
 			}
 			//AddHitBox(FVector2D(SD.X - BoxTexSize.X, (SD.Y - BoxTexSize.X)), BoxTexSize, "SocialMedia", false);
 		}
@@ -455,33 +472,41 @@ void AMainMenuHUD::DrawHUD()
 			int32 MaxLevel = 25;
 			if (DeltaLevel == 300) { MaxLevel = 21; }
 
-			for (int32 i = 13; i < MaxLevel; ++i)
+			if (UObject* GI = (UObject*)GetWorld()->GetGameInstance())
 			{
-				if (GI->GetUnlockedArray()[i + DeltaLevel - 1])
+				if (GI->Implements<UJumpyFrogsGameInstanceInterface>())
 				{
-					DrawTexture(LockTexture, PosX, PosY, BoxTexSize.X, BoxTexSize.Y, 0.0f, 0.0f, 1.0f, 1.0f);
-				}
-				else
-				{
-					if (GI->GetHighScoreArray()[i + DeltaLevel - 1] >= HS3StarsLimitArray[i + DeltaLevel])
-					{//ThreeStars
-						DrawTexture(Stars, PosX + BoxTexSize.X * 0.125, PosY + BoxTexSize.X * 0.65f, BoxTexSize.X * 0.75f, BoxTexSize.Y * 0.25f, 0.0f, 0.0f, 1.0f, 0.333333f);
+					for (int32 i = 13; i < MaxLevel; ++i)
+					{
+			
+						if (!IJumpyFrogsGameInstanceInterface::Execute_IsLevelUnlocked(GI, i + DeltaLevel - 1))
+						{
+							DrawTexture(LockTexture, PosX, PosY, BoxTexSize.X, BoxTexSize.Y, 0.0f, 0.0f, 1.0f, 1.0f);
+						}
+						else
+						{
+							const int32 LevelHighScore = IJumpyFrogsGameInstanceInterface::Execute_IsLevelUnlocked(GI, i + DeltaLevel - 1);
+							if (LevelHighScore >= IJumpyFrogsGameInstanceInterface::Execute_GetThreeStarLimit(GI, i + DeltaLevel))
+							{//ThreeStars
+								DrawTexture(Stars, PosX + BoxTexSize.X * 0.125, PosY + BoxTexSize.X * 0.65f, BoxTexSize.X * 0.75f, BoxTexSize.Y * 0.25f, 0.0f, 0.0f, 1.0f, 0.333333f);
+							}
+							else if (LevelHighScore >= IJumpyFrogsGameInstanceInterface::Execute_GetTwoStarLimit(GI, i + DeltaLevel))
+							{//TwoStars
+								DrawTexture(Stars, PosX + BoxTexSize.X * 0.125, PosY + BoxTexSize.X * 0.65f, BoxTexSize.X * 0.75f, BoxTexSize.Y * 0.25f, 0.0f, 0.333333f, 1.0f, 0.333333f);
+							}
+							else if (LevelHighScore > 100)
+							{//OneStar
+								DrawTexture(Stars, PosX + BoxTexSize.X * 0.125, PosY + BoxTexSize.X * 0.65f, BoxTexSize.X * 0.75f, BoxTexSize.Y * 0.25f, 0.0f, 0.666666f, 1.0f, 0.333333f);
+							}
+							AddHitBox(FVector2D(PosX, PosY), BoxTexSize, FName(*FString::FromInt(i)), false);
+						}
+						PosX += BoxTexSize.X;
+						if (PosX > (SD.X / 4 + BoxTexSize.X * 3))
+						{
+							PosY += BoxTexSize.X;
+							PosX = SD.X / 4;
+						}
 					}
-					else if (GI->GetHighScoreArray()[i + DeltaLevel - 1] >= HS2StarsLimitArray[i + DeltaLevel])
-					{//TwoStars
-						DrawTexture(Stars, PosX + BoxTexSize.X * 0.125, PosY + BoxTexSize.X * 0.65f, BoxTexSize.X * 0.75f, BoxTexSize.Y * 0.25f, 0.0f, 0.333333f, 1.0f, 0.333333f);
-					}
-					else if (GI->GetHighScoreArray()[i + DeltaLevel - 1] > 100)
-					{//OneStar
-						DrawTexture(Stars, PosX + BoxTexSize.X * 0.125, PosY + BoxTexSize.X * 0.65f, BoxTexSize.X * 0.75f, BoxTexSize.Y * 0.25f, 0.0f, 0.666666f, 1.0f, 0.333333f);
-					}
-					AddHitBox(FVector2D(PosX, PosY), BoxTexSize, FName(*FString::FromInt(i)), false);
-				}
-				PosX += BoxTexSize.X;
-				if (PosX > (SD.X / 4 + BoxTexSize.X * 3))
-				{
-					PosY += BoxTexSize.X;
-					PosX = SD.X / 4;
 				}
 			}
 		}
@@ -542,33 +567,41 @@ void AMainMenuHUD::DrawHUD()
 			int32 MaxLev = 37;
 			if (DeltaLevel == 0) { MaxLev = 33; }
 			else if (DeltaLevel == 200) { MaxLev = 29; }
-			for (int32 i = 25; i < MaxLev; ++i)
+			if (UObject* GI = (UObject*)GetWorld()->GetGameInstance())
 			{
-				if (GI->GetUnlockedArray()[i + DeltaLevel])
+				if (GI->Implements<UJumpyFrogsGameInstanceInterface>())
 				{
-					DrawTexture(LockTexture, PosX, PosY, BoxTexSize.X, BoxTexSize.Y, 0.0f, 0.0f, 1.0f, 1.0f);
-				}
-				else
-				{
-					if (GI->GetHighScoreArray()[i + DeltaLevel - 1] >= HS3StarsLimitArray[i + DeltaLevel])
-					{//ThreeStars
-						DrawTexture(Stars, PosX + BoxTexSize.X * 0.125, PosY + BoxTexSize.X * 0.65f, BoxTexSize.X * 0.75f, BoxTexSize.Y * 0.25f, 0.0f, 0.0f, 1.0f, 0.333333f);
-					}//TwoStars
-					else if (GI->GetHighScoreArray()[i + DeltaLevel - 1] >= HS2StarsLimitArray[i + DeltaLevel])
+					for (int32 i = 25; i < MaxLev; ++i)
 					{
-						DrawTexture(Stars, PosX + BoxTexSize.X * 0.125, PosY + BoxTexSize.X * 0.65f, BoxTexSize.X * 0.75f, BoxTexSize.Y * 0.25f, 0.0f, 0.333333f, 1.0f, 0.333333f);
+				
+						if (!IJumpyFrogsGameInstanceInterface::Execute_IsLevelUnlocked(GI, i + DeltaLevel))
+						{
+							DrawTexture(LockTexture, PosX, PosY, BoxTexSize.X, BoxTexSize.Y, 0.0f, 0.0f, 1.0f, 1.0f);
+						}
+						else
+						{
+							const int32 LevelHighScore = IJumpyFrogsGameInstanceInterface::Execute_GetLevelHighScore(GI, i + DeltaLevel - 1);
+							if (LevelHighScore >= IJumpyFrogsGameInstanceInterface::Execute_GetThreeStarLimit(GI, i + DeltaLevel))
+							{//ThreeStars
+								DrawTexture(Stars, PosX + BoxTexSize.X * 0.125, PosY + BoxTexSize.X * 0.65f, BoxTexSize.X * 0.75f, BoxTexSize.Y * 0.25f, 0.0f, 0.0f, 1.0f, 0.333333f);
+							}//TwoStars
+							else if (LevelHighScore >= IJumpyFrogsGameInstanceInterface::Execute_GetTwoStarLimit(GI, i + DeltaLevel))
+							{
+								DrawTexture(Stars, PosX + BoxTexSize.X * 0.125, PosY + BoxTexSize.X * 0.65f, BoxTexSize.X * 0.75f, BoxTexSize.Y * 0.25f, 0.0f, 0.333333f, 1.0f, 0.333333f);
+							}
+							else if (LevelHighScore > 100)
+							{//OneStar
+								DrawTexture(Stars, PosX + BoxTexSize.X * 0.125, PosY + BoxTexSize.X * 0.65f, BoxTexSize.X * 0.75f, BoxTexSize.Y * 0.25f, 0.0f, 0.666666f, 1.0f, 0.333333f);
+							}
+							AddHitBox(FVector2D(PosX, PosY), BoxTexSize, FName(*FString::FromInt(i)), false);
+						}
+						PosX += BoxTexSize.X;
+						if (PosX > (SD.X / 4 + BoxTexSize.X * 3))
+						{
+							PosY += BoxTexSize.X;
+							PosX = SD.X / 4;
+						}
 					}
-					else if (GI->GetHighScoreArray()[i + DeltaLevel - 1] > 100)
-					{//OneStar
-						DrawTexture(Stars, PosX + BoxTexSize.X * 0.125, PosY + BoxTexSize.X * 0.65f, BoxTexSize.X * 0.75f, BoxTexSize.Y * 0.25f, 0.0f, 0.666666f, 1.0f, 0.333333f);
-					}
-					AddHitBox(FVector2D(PosX, PosY), BoxTexSize, FName(*FString::FromInt(i)), false);
-				}
-				PosX += BoxTexSize.X;
-				if (PosX > (SD.X / 4 + BoxTexSize.X * 3))
-				{
-					PosY += BoxTexSize.X;
-					PosX = SD.X / 4;
 				}
 			}
 		}
@@ -597,33 +630,41 @@ void AMainMenuHUD::DrawHUD()
 			float PosX = SD.X / 4;
 			float PosY = SD.X / 8;
 
-			for (int32 i = 37; i < 41; ++i)
+			if (UObject* GI = (UObject*)GetWorld()->GetGameInstance())
 			{
-				if (GI->GetUnlockedArray()[i + DeltaLevel])
+				if (GI->Implements<UJumpyFrogsGameInstanceInterface>())
 				{
-					DrawTexture(LockTexture, PosX, PosY, BoxTexSize.X, BoxTexSize.Y, 0.0f, 0.0f, 1.0f, 1.0f);
-				}
-				else
-				{
-					if (GI->GetHighScoreArray()[i + DeltaLevel - 1] >= HS3StarsLimitArray[i + DeltaLevel])
-					{//ThreeStars
-						DrawTexture(Stars, PosX + BoxTexSize.X * 0.125, PosY + BoxTexSize.X * 0.65f, BoxTexSize.X * 0.75f, BoxTexSize.Y * 0.25f, 0.0f, 0.0f, 1.0f, 0.333333f);
+					for (int32 i = 37; i < 41; ++i)
+					{
+				
+						if (!IJumpyFrogsGameInstanceInterface::Execute_IsLevelUnlocked(GI, i + DeltaLevel))
+						{
+							DrawTexture(LockTexture, PosX, PosY, BoxTexSize.X, BoxTexSize.Y, 0.0f, 0.0f, 1.0f, 1.0f);
+						}
+						else
+						{
+							const int32 LevelHighScore = IJumpyFrogsGameInstanceInterface::Execute_IsLevelUnlocked(GI, i + DeltaLevel - 1);
+							if (LevelHighScore >= IJumpyFrogsGameInstanceInterface::Execute_GetThreeStarLimit(GI, i + DeltaLevel))
+							{//ThreeStars
+								DrawTexture(Stars, PosX + BoxTexSize.X * 0.125, PosY + BoxTexSize.X * 0.65f, BoxTexSize.X * 0.75f, BoxTexSize.Y * 0.25f, 0.0f, 0.0f, 1.0f, 0.333333f);
+							}
+							else if (LevelHighScore >= IJumpyFrogsGameInstanceInterface::Execute_GetTwoStarLimit(GI, i + DeltaLevel))
+							{//TwoStars
+								DrawTexture(Stars, PosX + BoxTexSize.X * 0.125, PosY + BoxTexSize.X * 0.65f, BoxTexSize.X * 0.75f, BoxTexSize.Y * 0.25f, 0.0f, 0.333333f, 1.0f, 0.333333f);
+							}
+							else if (LevelHighScore > 100)
+							{//OneStar
+								DrawTexture(Stars, PosX + BoxTexSize.X * 0.125, PosY + BoxTexSize.X * 0.65f, BoxTexSize.X * 0.75f, BoxTexSize.Y * 0.25f, 0.0f, 0.666666f, 1.0f, 0.333333f);
+							}
+							AddHitBox(FVector2D(PosX, PosY), BoxTexSize, FName(*FString::FromInt(i)), false);
+						}
+						PosX += BoxTexSize.X;
+						if (PosX > (SD.X / 4 + BoxTexSize.X * 3))
+						{
+							PosY += BoxTexSize.X;
+							PosX = SD.X / 4;
+						}
 					}
-					else if (GI->GetHighScoreArray()[i + DeltaLevel - 1] >= HS2StarsLimitArray[i + DeltaLevel])
-					{//TwoStars
-						DrawTexture(Stars, PosX + BoxTexSize.X * 0.125, PosY + BoxTexSize.X * 0.65f, BoxTexSize.X * 0.75f, BoxTexSize.Y * 0.25f, 0.0f, 0.333333f, 1.0f, 0.333333f);
-					}
-					else if (GI->GetHighScoreArray()[i + DeltaLevel - 1] > 100)
-					{//OneStar
-						DrawTexture(Stars, PosX + BoxTexSize.X * 0.125, PosY + BoxTexSize.X * 0.65f, BoxTexSize.X * 0.75f, BoxTexSize.Y * 0.25f, 0.0f, 0.666666f, 1.0f, 0.333333f);
-					}
-					AddHitBox(FVector2D(PosX, PosY), BoxTexSize, FName(*FString::FromInt(i)), false);
-				}
-				PosX += BoxTexSize.X;
-				if (PosX > (SD.X / 4 + BoxTexSize.X * 3))
-				{
-					PosY += BoxTexSize.X;
-					PosX = SD.X / 4;
 				}
 			}
 		}
@@ -650,10 +691,19 @@ void AMainMenuHUD::DrawHUD()
 		//		DrawText("Reset Game Data ??", FColor::Yellow, 50, 50, HUDFont);
 		float tempfontsiz = 1.0;
 		FVector2D QuestionTextSize;
-		FString beseda = ScreenTexts[10];// TEXT("Reset Game Data ??")
+		//FString beseda = GI->GetScreenText(10);// TEXT("Reset Game Data ??")
+		FString DisplayText = "";
+		if (UObject* GI = (UObject*)GetWorld()->GetGameInstance())
+		{
+			if (GI->Implements<UJumpyFrogsGameInstanceInterface>())
+			{
+				DisplayText = IJumpyFrogsGameInstanceInterface::Execute_GetScreenText(GI, 10);
+			}
+		}
+
 		for (int32 i = 0; i < 100; i++)
 		{
-			GetTextSize(beseda, (float&)QuestionTextSize.X, (float&)QuestionTextSize.Y, HUDFont, tempfontsiz);
+			GetTextSize(DisplayText, (float&)QuestionTextSize.X, (float&)QuestionTextSize.Y, HUDFont, tempfontsiz);
 			if (QuestionTextSize.X > SD.X / 2 * 0.98f)
 			{
 				tempfontsiz -= 0.01f;
@@ -665,7 +715,7 @@ void AMainMenuHUD::DrawHUD()
 		}
 		for (int32 i = 0; i < 100; i++)
 		{
-			GetTextSize(beseda, (float&)QuestionTextSize.X, (float&)QuestionTextSize.Y, HUDFont, tempfontsiz);
+			GetTextSize(DisplayText, (float&)QuestionTextSize.X, (float&)QuestionTextSize.Y, HUDFont, tempfontsiz);
 			if (QuestionTextSize.X < SD.X / 2 * 0.85f)
 			{
 				tempfontsiz += 0.01f;
@@ -676,7 +726,7 @@ void AMainMenuHUD::DrawHUD()
 			}
 		}
 		//DrawText(beseda,MyColor, (SD.X - QuestionTextSize.X) / 2.0f,	(SD.Y - QuestionTextSize.Y) / 2.0f, HUDFont, tempfontsiz);
-		DrawText(beseda, MyColor, (SD.X - QuestionTextSize.X) / 2.0f, SD.X * 0.125f + QuestionTextSize.Y * 0.75f, HUDFont, tempfontsiz);
+		DrawText(DisplayText, MyColor, (SD.X - QuestionTextSize.X) / 2.0f, SD.X * 0.125f + QuestionTextSize.Y * 0.75f, HUDFont, tempfontsiz);
 		//buttons yes and no , copied from library
 		//DrawTexture(Buttons2, SD.X / 8, SD.Y / 8 * 5.9f, SD.X / 4, SD.Y / 5, 0.25f, 0.0f, 0.25f, 0.25f);
 		/*
@@ -706,10 +756,19 @@ void AMainMenuHUD::DrawHUD()
 		DrawTexture(GreenLayer, SD.X * 0.05f, SD.X * 0.1f, SD.X * 0.9f, SD.Y - SD.X * 0.2f, 0.0f, 0.25f, 1.0f, 0.75f);
 		float tempfontsiz = 1.0;
 		FVector2D QuestionTextSize;
-		FString beseda = ScreenTexts[11];// TEXT("Reset Game Data ??")
+		
+
+		FString DisplayText = "";
+		if (UObject* GI = (UObject*)GetWorld()->GetGameInstance())
+		{
+			if (GI->Implements<UJumpyFrogsGameInstanceInterface>())
+			{
+				DisplayText = IJumpyFrogsGameInstanceInterface::Execute_GetScreenText(GI, 11);
+			}
+		}
 		for (int32 i = 0; i < 100; i++)
 		{
-			GetTextSize(beseda, (float&)QuestionTextSize.X, (float&)QuestionTextSize.Y, HUDFont, tempfontsiz);
+			GetTextSize(DisplayText, (float&)QuestionTextSize.X, (float&)QuestionTextSize.Y, HUDFont, tempfontsiz);
 			if (QuestionTextSize.X > SD.X / 2 * 0.98f)
 			{
 				tempfontsiz -= 0.01f;
@@ -721,7 +780,7 @@ void AMainMenuHUD::DrawHUD()
 		}
 		for (int32 i = 0; i < 100; i++)
 		{
-			GetTextSize(beseda, (float&)QuestionTextSize.X, (float&)QuestionTextSize.Y, HUDFont, tempfontsiz);
+			GetTextSize(DisplayText, (float&)QuestionTextSize.X, (float&)QuestionTextSize.Y, HUDFont, tempfontsiz);
 			if (QuestionTextSize.X < SD.X / 2 * 0.85f)
 			{
 				tempfontsiz += 0.01f;
@@ -731,7 +790,7 @@ void AMainMenuHUD::DrawHUD()
 				break;
 			}
 		}
-		DrawText(beseda, MyColor, (SD.X - QuestionTextSize.X) / 2.0f, SD.X * 0.125f + QuestionTextSize.Y * 0.75f, HUDFont, tempfontsiz);
+		DrawText(DisplayText, MyColor, (SD.X - QuestionTextSize.X) / 2.0f, SD.X * 0.125f + QuestionTextSize.Y * 0.75f, HUDFont, tempfontsiz);
 		//DrawText(beseda, MyColor, (SD.X - QuestionTextSize.X) / 2.0f, (SD.Y - QuestionTextSize.Y) / 2.0f, HUDFont, tempfontsiz);
 		//buttons yes and no
 		/*
@@ -1225,7 +1284,7 @@ void AMainMenuHUD::NotifyHitBoxClick(FName BoxName)
 		else if (BoxName == FName("Library"))
 		{
 			CurrentScreen = EJumpyFrogsDrawScreen::Library;
-			LoadTheTips();
+			//LoadTheTips();
 			FontScale = 1.0f;
 
 			if (GEngine && GEngine->GameViewport)
@@ -1290,21 +1349,45 @@ void AMainMenuHUD::NotifyHitBoxClick(FName BoxName)
 	{
 		if (BoxName == FName("0"))
 		{
-			HUDFont = JFont;
+			if (UObject* GI = (UObject*)GetWorld()->GetGameInstance())
+			{
+				if (GI->Implements<UJumpyFrogsGameInstanceInterface>())
+				{
+					IJumpyFrogsGameInstanceInterface::Execute_SetLanguage(GI, EGameLanguage::USEnglish);
+					UE_LOG(LogTemp, Warning, TEXT("Language set to USEnglish."));
+				}
+			}			
+			//HUDFont = JFont;
 			FlagUVPos.X = 0.0f;
-			SelLang = 0;
+			//SelLang = 0;
 		}
 		else if (BoxName == FName("1"))
 		{
+			if (UObject* GI = (UObject*)GetWorld()->GetGameInstance())
+			{
+				if (GI->Implements<UJumpyFrogsGameInstanceInterface>())
+				{
+					IJumpyFrogsGameInstanceInterface::Execute_SetLanguage(GI, EGameLanguage::UKEnglish);
+					UE_LOG(LogTemp, Warning, TEXT("Language set to UKEnglish."));
+				}
+			}
 			HUDFont = JFont;
 			FlagUVPos.X = 0.25f;
-			SelLang = 1;
+			//SelLang = 1;
 		}
 		else if (BoxName == FName("2"))
 		{
+			if (UObject* GI = (UObject*)GetWorld()->GetGameInstance())
+			{
+				if (GI->Implements<UJumpyFrogsGameInstanceInterface>())
+				{
+					IJumpyFrogsGameInstanceInterface::Execute_SetLanguage(GI, EGameLanguage::Slovenian);
+					UE_LOG(LogTemp, Warning, TEXT("Language set to Slovenian."));
+				}
+			}
 			HUDFont = JFont;
 			FlagUVPos.X = 0.5f;
-			SelLang = 2;
+			//SelLang = 2;
 		}
 		else if (BoxName == FName("3"))
 		{
@@ -1313,52 +1396,68 @@ void AMainMenuHUD::NotifyHitBoxClick(FName BoxName)
 		}
 		CurrentScreen = EJumpyFrogsDrawScreen::StartMenu;
 		bSwissKnife = false;
-		LoadScreenTexts();
-		SaveLanguage();
+		/*LoadScreenTexts();
+		SaveLanguage();*/
 	}
 	else if (CurrentScreen == EJumpyFrogsDrawScreen::ChineseType)
 	{
 		if (BoxName == FName("Tradi"))
 		{
-			HUDFont = ChineseFont;
+			if (UObject* GI = (UObject*)GetWorld()->GetGameInstance())
+			{
+				if (GI->Implements<UJumpyFrogsGameInstanceInterface>())
+				{
+					IJumpyFrogsGameInstanceInterface::Execute_SetLanguage(GI, EGameLanguage::ChineseTraditional);
+					UE_LOG(LogTemp, Warning, TEXT("Language set to ChineseTraditional."));
+				}
+			}
+			//HUDFont = ChineseFont;
 			//Language = "TraditionalChinese";
 			FlagUVPos.X = 0.75f;
 			FlagUVPos.Y = 0.0f;
-			SelLang = 4;
+			//SelLang = 4;
 		}
 		else if (BoxName == FName("Simpl"))
 		{
-			HUDFont = ChineseFont;
+			if (UObject* GI = (UObject*)GetWorld()->GetGameInstance())
+			{
+				if (GI->Implements<UJumpyFrogsGameInstanceInterface>())
+				{
+					IJumpyFrogsGameInstanceInterface::Execute_SetLanguage(GI, EGameLanguage::ChineseSimplified);
+					UE_LOG(LogTemp, Warning, TEXT("Language set to ChineseSimplified."));
+				}
+			}
+			//GI->SetLanguage(); //HUDFont = ChineseFont;
 			//Language = "SimplifiedChinese";
 			FlagUVPos.X = 0.75f;
 			FlagUVPos.Y = 0.0f;
-			SelLang = 3;
+			//SelLang = 3;
 		}
 		bSwissKnife = false;
 		CurrentScreen = EJumpyFrogsDrawScreen::StartMenu;
-		LoadScreenTexts();
-		SaveLanguage();
+		/*LoadScreenTexts();
+		SaveLanguage();*/
 		}
 	else if (CurrentScreen == EJumpyFrogsDrawScreen::Library)
 	{
 		if (BoxName == FName("NextTip"))
 		{
-			TipsIndex++;
+			FactIndex++;
 			UpdateFrogFact();
 		}
 		else if (BoxName == FName("PrevTip"))
 		{
-			TipsIndex--;
+			FactIndex--;
 			UpdateFrogFact();
 		}
 		else if (BoxName == FName("plusten"))
 		{
-			TipsIndex += 10;
+			FactIndex += 10;
 			UpdateFrogFact();
 		}
 		else if (BoxName == FName("minusten"))
 		{
-			TipsIndex -= 10;
+			FactIndex -= 10;
 			UpdateFrogFact();
 					}
 		else if (BoxName == FName("sound"))
@@ -1494,94 +1593,57 @@ void AMainMenuHUD::NotifyHitBoxClick(FName BoxName)
 		}
 	}
 }
-void AMainMenuHUD::SaveLanguage()
-{
-	if (UObject* GM = (UObject*)GetWorld()->GetAuthGameMode())
-	{
-		if (GM->Implements<UMenuGameModeInterface>())
-		{
-			//GameModeReference->PlayerLocation.Y = 777.7f; //TODO: check this 777.7 location shit when saving, its used to chech in app purchases 
-		/*	if (IMenuGameModeInterface::Execute_SaveLanguage(GM))
-			{
-				UE_LOG(LogTemp, Warning, TEXT("SaveLanguage executed, all is ok."));
-				LoadTheTips();
-			}
-			else*/
-			{
-				UE_LOG(LogTemp, Warning, TEXT("SaveLanguage ERROR: Language WAS NOT SAVED."));
-			}
-		}
-	}
-}
+//void AMainMenuHUD::SaveLanguage()
+//{
+//	if (UObject* GM = (UObject*)GetWorld()->GetAuthGameMode())
+//	{
+//		if (GM->Implements<UMenuGameModeInterface>())
+//		{
+//			//GameModeReference->PlayerLocation.Y = 777.7f; //TODO: check this 777.7 location shit when saving, its used to chech in app purchases 
+//		/*	if (IMenuGameModeInterface::Execute_SaveLanguage(GM))
+//			{
+//				UE_LOG(LogTemp, Warning, TEXT("SaveLanguage executed, all is ok."));
+//				LoadTheTips();
+//			}
+//			else*/
+//			{
+//				UE_LOG(LogTemp, Warning, TEXT("SaveLanguage ERROR: Language WAS NOT SAVED."));
+//			}
+//		}
+//	}
+//}
 
-void AMainMenuHUD::LoadScreenTexts()
-{
-	TArray<FScreenTextData*> ScrTextsList;
-
-	ScreenTextDataTable->GetAllRows<FScreenTextData>("Some Debug Message String if Fails", ScrTextsList);
-
-	ScreenTexts.Reset();
-	ScreenTexts.Add(ScrTextsList[SelLang]->LevelStr);
-	ScreenTexts.Add(ScrTextsList[SelLang]->FailedStr);
-	ScreenTexts.Add(ScrTextsList[SelLang]->CompleteStr);
-	ScreenTexts.Add(ScrTextsList[SelLang]->UnlockedStr);
-	ScreenTexts.Add(ScrTextsList[SelLang]->LevScoreStr);
-	ScreenTexts.Add(ScrTextsList[SelLang]->TimeBonStr);
-	ScreenTexts.Add(ScrTextsList[SelLang]->TotScoreStr);
-	ScreenTexts.Add(ScrTextsList[SelLang]->RatingStr);
-	ScreenTexts.Add(ScrTextsList[SelLang]->AchUnlockStr);
-	ScreenTexts.Add(ScrTextsList[SelLang]->TipUnlockStr);
-	ScreenTexts.Add(ScrTextsList[SelLang]->ResetStr);
-	ScreenTexts.Add(ScrTextsList[SelLang]->SureStr);
-	ScreenTexts.Add(ScrTextsList[SelLang]->BuyStr);
-	ScreenTexts.Add(ScrTextsList[SelLang]->Buy2Str);
-	ScreenTexts.Add(ScrTextsList[SelLang]->Buy3Str);
-	ScreenTexts.Add(ScrTextsList[SelLang]->BuyConfirm);
-	ScreenTexts.Add(ScrTextsList[SelLang]->BuyConfirm2);
-	ScreenTexts.Add(ScrTextsList[SelLang]->BuyConfirm3);
-	ScreenTexts.Add(ScrTextsList[SelLang]->RestorePurch);
-	ScreenTexts.Add(ScrTextsList[SelLang]->RestorePurch2);
-	ScreenTexts.Add(ScrTextsList[SelLang]->RestorePurch3);
-	ScreenTexts.Add(ScrTextsList[SelLang]->Price);
-	ScreenTexts.Add(ScrTextsList[SelLang]->Thanks);
-	ScreenTexts.Add(ScrTextsList[SelLang]->Failed);
-	ScreenTexts.Add(ScrTextsList[SelLang]->Failed2);
-	ScreenTexts.Add(ScrTextsList[SelLang]->Failed3);
-	ScreenTexts.Add(ScrTextsList[SelLang]->Restored);
-	ScreenTexts.Add(ScrTextsList[SelLang]->Wait);
-	ScreenTexts.Add(ScrTextsList[SelLang]->Askios);
-	ScreenTexts.Add(ScrTextsList[SelLang]->AskAndroid);
-
-	TArray<FAchText*> FAchTextsList;
-	AchDT->GetAllRows<FAchText>("Some Debug Message String if Fails", FAchTextsList);
-	AchievTexts.Reset();
-	AchievTexts.Add(FAchTextsList[SelLang]->First);
-	AchievTexts.Add(FAchTextsList[SelLang]->Second);
-	AchievTexts.Add(FAchTextsList[SelLang]->Third);
-	AchievTexts.Add(FAchTextsList[SelLang]->Fourth);
-	AchievTexts.Add(FAchTextsList[SelLang]->Fifth);
-	AchievTexts.Add(FAchTextsList[SelLang]->Sixth);
-	AchievTexts.Add(FAchTextsList[SelLang]->Seven);
-	AchievTexts.Add(FAchTextsList[SelLang]->Eight);
-	AchievTexts.Add(FAchTextsList[SelLang]->Nine);
-	AchievTexts.Add(FAchTextsList[SelLang]->Ten);
-	AchievTexts.Add(FAchTextsList[SelLang]->Eleven);
-	AchievTexts.Add(FAchTextsList[SelLang]->Twelwe);
-	AchievTexts.Add(FAchTextsList[SelLang]->Thirteen);
-	AchievTexts.Add(FAchTextsList[SelLang]->Fourteen);
-	AchievTexts.Add(FAchTextsList[SelLang]->Fifteen);
-	AchievTexts.Add(FAchTextsList[SelLang]->Sixteen);
-}
 
 void AMainMenuHUD::UpdateFrogFact()
 {
-	if (TipsIndex > 121) { TipsIndex = 121; }
-	else if (TipsIndex < 1) { TipsIndex = 0; }
-
-	if (FrogFactsWidget.IsValid())
+	if (UObject* GI = (UObject*)GetWorld()->GetGameInstance())
 	{
-		FrogFactsWidget->SetFactText(FText::FromString(TheTipsArray[TipsIndex]), FText::FromString(FString::FromInt(TipsIndex + 1) + "/" + FString::FromInt(TheTipsArray.Num())), SelLang == 3 || SelLang == 4);
-		//FrogFactsWidget->SetFactText(LOCTEXT("NewFact", "Here is a new frog fact!"));
+		if (GI->Implements<UJumpyFrogsGameInstanceInterface>())
+		{
+			/*IJumpyFrogsGameInstanceInterface::Execute_SetLanguage(GI, EGameLanguage::ChineseSimplified);
+			UE_LOG(LogTemp, Warning, TEXT("Language set to ChineseSimplified."));*/
+
+			const int32 InterestingFactsNum = IJumpyFrogsGameInstanceInterface::Execute_GetInterestingFactsNum(GI);
+			/*if (TipsIndex > 121) { TipsIndex = 121; }
+			else if (TipsIndex < 1) { TipsIndex = 0; }*/
+			FactIndex = FMath::Clamp(FactIndex, 0, InterestingFactsNum);
+
+			if (FrogFactsWidget.IsValid())
+			{
+				
+				FrogFactsWidget->SetFactText(FText::FromString(IJumpyFrogsGameInstanceInterface::Execute_GetInterestingFact(GI, FactIndex)), FText::FromString(FString::FromInt(FactIndex + 1) + "/" + FString::FromInt(InterestingFactsNum)), IJumpyFrogsGameInstanceInterface::Execute_IsLanguageChinese(GI));
+				UE_LOG(LogTemp, Warning, TEXT("Displayed Frog Fact Updated."));
+				
+
+
+				//FrogFactsWidget->SetFactText(LOCTEXT("NewFact", "Here is a new frog fact!"));
+			}
+		}
+	}
+
+	//if (UJumpyFrogsGameInstance* GI = (UJumpyFrogsGameInstance*)GetWorld()->GetGameInstance())
+	{
+		
 	}
 }
 
@@ -1597,143 +1659,18 @@ void AMainMenuHUD::LoadLevel()
 }
 void AMainMenuHUD::TurnSoundOnOff()
 {
-	//UJumpyFrogsGameInstance* GameInstanceReference = (UJumpyFrogsGameInstance*)GetWorld()->GetGameInstance();
-	bSoundOn = !bSoundOn;
-}
-
-
-void AMainMenuHUD::LoadTheTips()
-{
-	int32 Max;
-	TheTipsArray.Reset();
-	class UJumpyFrogsGameInstance* GameInstanceReference = (UJumpyFrogsGameInstance*)GetWorld()->GetGameInstance();
-	if (SelLang == 0 || SelLang == 1)
+	if (UObject* GI = (UObject*)GetWorld()->GetGameInstance())
 	{
-		if (!IsValid(LibDataTable))
+		if (GI->Implements<UJumpyFrogsGameInstanceInterface>())
 		{
-			UE_LOG(LogTemp, Error, TEXT("LibDataTable is invalid!"));
-			return;
-		}
-		TArray<FLibraryData*> LibTipsList;
-		LibDataTable->GetAllRows<FLibraryData>("loading english DataTable", LibTipsList);
-		Max = LibTipsList.Num();
-		for (int32 i = 0; i < Max; i++)
-		{
-			TheTipsArray.Add(LibTipsList[i]->English);
-		}
-	}
-	else if (SelLang == 2)
-	{
-		if (!IsValid(LibDataTableSlovenian))
-		{
-			UE_LOG(LogTemp, Error, TEXT("LibDataTableSlovenian is invalid!"));
-			return;
-		}
-		TArray<FLibraryData*> LibSlovenianTipsList;
-		LibDataTableSlovenian->GetAllRows<FLibraryData>("loading Slovenian DataTable", LibSlovenianTipsList);
-		Max = LibSlovenianTipsList.Num();
-		for (int32 i = 0; i < Max; i++)
-		{
-			TheTipsArray.Add(LibSlovenianTipsList[i]->English);
-		}
-	}
-	else if (SelLang == 3)//Simplified chinese
-	{
-		//HUDFont = ChineseFont;
-		if (!IsValid(LibDataTableChinese))
-		{
-			UE_LOG(LogTemp, Error, TEXT("LibDataTableChinese is invalid!"));
-			return;
-		}
-		TArray<FLibraryData*> LibChineseTipsList; //simplified chinese
-		LibDataTableChinese->GetAllRows<FLibraryData>("loading simplified Chinese DataTable", LibChineseTipsList);
-		Max = LibChineseTipsList.Num();
-		for (int32 i = 0; i < Max; i++)
-		{
-			TheTipsArray.Add(LibChineseTipsList[i]->English);
-		}
-	}
-	else if (SelLang == 4) //traditional chinese
-	{
-		//HUDFont = ChineseFont;
-		if (!IsValid(LibDataTableTrChinese))
-		{
-			UE_LOG(LogTemp, Error, TEXT("LibDataTableTrChinese is invalid!"));
-			return;
-		}
-		TArray<FLibraryData*> LibChineseTipsList;
-		LibDataTableTrChinese->GetAllRows<FLibraryData>("loading Traditional Chinese DataTable", LibChineseTipsList);
-		Max = LibChineseTipsList.Num();
-		for (int32 i = 0; i < Max; i++)
-		{
-			TheTipsArray.Add(LibChineseTipsList[i]->English);
+			bSoundOn = !bSoundOn;
+			IJumpyFrogsGameInstanceInterface::Execute_SetIsSoundOn(GI, bSoundOn);
+			UE_LOG(LogTemp, Warning, TEXT("Sound on/off set to: %s"), bSoundOn ? TEXT("True") : TEXT("false"));
 		}
 	}
 }
 
-void AMainMenuHUD::LoadTextsAtStart()
-{
-	HUDFont = SelLang == 3 || SelLang == 4 ? ChineseFont : JFont;
-	LoadRatingLimits();
-	LoadScrOff();
-	//class UJumpyFrogsGameInstance* GameInstanceReference = (UJumpyFrogsGameInstance*)GetWorld()->GetGameInstance();
-	//LoadScreenTexts(GameInstanceReference->SelLang);
-	//HighScoreArray.Init(0, 321); // 321 elements, all initialized to 0
-	//UnlockedArray.Init(false, 321);
-	//for (int32 i = 0; i < 321; ++i)
-	//{
-	//	HighScoreArray[i] = 0; //Set all levels highscore to 0, then we load in if savefile exists
-	//}
 
-	//UnlockedArray[0] = false;
-	//for (int32 i = 1; i < 321; ++i)
-	//{
-	//	UnlockedArray[i] = false; //change to true to make save system work properly
-	//}
-
-	//if (UObject* GM = (UObject*)GetWorld()->GetAuthGameMode())
-	//{
-	//	if (GM->Implements<UGameModeInterface>())
-	//	{
-	//		UnlockedArray = IGameModeInterface::Execute_GetUnlockedArray(GM);
-	//		//HighScoreArray = IGameModeInterface::Execute_GetHighScoreArray(GM);
-	//		//PlayTime = IGameModeInterface::Execute_GetPlayTime(GM);
-	//		//CurrentLevel = IGameModeInterface::Execute_GetCurrentLevel(GM);
-	//		//Score = IGameModeInterface::Execute_GetScore(GM);
-	//		//TimeBonus = IGameModeInterface::Execute_GetTimeBonus(GM);
-
-	//		//bBlockClicks = IGameModeInterface::Execute_GetBlockClicks(GM);
-	//		//bAchievementUnlocked = IGameModeInterface::Execute_GetAchievementUnlocked(GM);
-	//		//bNewLevUnlocked = IGameModeInterface::Execute_GetNewLevUnlocked(GM);
-	//		//AchIndex = IGameModeInterface::Execute_GetAchIndex(GM);
-
-	//		//UJumpyFrogsGameInstance* GameInstanceReference = Cast<UJumpyFrogsGameInstance>(GetWorld()->GetGameInstance());
-	//		//const int32 SelLang = SelLang;
-	//	}
-	//}
-}
-void AMainMenuHUD::LoadScrOff()
-{
-	//bDrawLoadingScreen = false;
-	CurrentScreen = EJumpyFrogsDrawScreen::StartMenu;
-	//CurrentScreen == EJumpyFrogsDrawScreen::StartMenu = true;
-}
-void AMainMenuHUD::LoadRatingLimits()
-{
-	HS2StarsLimitArray.Reset();
-	HS3StarsLimitArray.Reset();
-	//GameModeReference->TimeLimitsArray.Reset();
-	TArray<FRatingLimitsDT*> RatingLimitsList;
-
-	RatingStarsDT->GetAllRows<FRatingLimitsDT>("Rating stars Data Table failed loading...", RatingLimitsList);
-	uint16 Max = RatingLimitsList.Num();
-	for (uint16 i = 0; i < Max; i++)
-	{
-		HS2StarsLimitArray.Add(RatingLimitsList[i]->TwoStars);
-		HS3StarsLimitArray.Add(RatingLimitsList[i]->ThreeStars);
-		//GameModeReference->TimeLimitsArray.Add(RatingLimitsList[i]->TimeLimit);
-	}
-}
 
 
 

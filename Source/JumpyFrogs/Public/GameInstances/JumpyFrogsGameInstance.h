@@ -4,13 +4,18 @@
 
 #include "CoreMinimal.h"
 #include "Engine/GameInstance.h"
+#include "Data/JumpyFrogsConstants.h"
+#include "Interfaces/JumpyFrogsGameInstanceInterface.h"
 #include "JumpyFrogsGameInstance.generated.h"
 
 /**
  * 
  */
+
+class UJumpyFrogsSaveGame;
+
 UCLASS()
-class JUMPYFROGS_API UJumpyFrogsGameInstance : public UGameInstance
+class JUMPYFROGS_API UJumpyFrogsGameInstance : public UGameInstance, public IJumpyFrogsGameInstanceInterface
 {
 	GENERATED_BODY()
 public:
@@ -38,99 +43,250 @@ public:
 
 	
 
-	int32 GetCurrentLevel() const
+	int32 GetCurrentLevel_Implementation() const
 	{
 		return CurrentLevel;
 	}
+
 	void SetCurrentLevel(const int32 NewLevel)
 	{
 		CurrentLevel = NewLevel;
-		if (CurrentLevel == 33) { CurrentLevel = 101; }
-		else if (CurrentLevel == 141) { CurrentLevel = 201; }
-		else if (CurrentLevel == 229) { CurrentLevel = 301; }
-		else if (CurrentLevel == 321) { CurrentLevel = 320; }
+		if (CurrentLevel == JumpyFrogs::MaxLevelClassic+1) { CurrentLevel = JumpyFrogs::MinLevelTeleporters; }
+		else if (CurrentLevel == JumpyFrogs::MaxLevelTeleporters + 1) { CurrentLevel = JumpyFrogs::MinLevelsWizards; }
+		else if (CurrentLevel == JumpyFrogs::MaxLevelsWizards + 1) { CurrentLevel = JumpyFrogs::MinLevelTeleportedWizards; }
+		else if (CurrentLevel > JumpyFrogs::MaxLevels) { CurrentLevel = JumpyFrogs::MaxLevels; }
 		
 	}
 
-	uint8 GetLanguage() const
+	EGameLanguage GetLanguage_Implementation() const
 	{
 		return Language;
 	}
-	void SetLanguage(const uint8 NewLanguage)
+	void SetLanguage_Implementation(const EGameLanguage NewLanguage)
 	{
 		Language = NewLanguage;
 	}
+	bool IsLanguageChinese_Implementation() const
+	{
+		return (Language == EGameLanguage::ChineseSimplified || Language == EGameLanguage::ChineseTraditional);
+	}
 
-	bool GetIsSoundOn() const
-	{
-		return bIsSoundOn;
-	}
-	void SetIsSoundOn(const bool bIsSoundOnNew)
-	{
-		bIsSoundOn = bIsSoundOnNew;
-	}
+	bool GetIsSoundOn_Implementation() const;
 	
-	//bool bFirstMapLoad = true;
-	bool IsGameDataLoaded() const
-	{
-		return bGameDataLoaded;
-	}
-	void SetGameDataLoaded()
+	void SetIsSoundOn_Implementation(const bool bIsSoundOnNew);
+	
+	/*void SetGameDataLoaded()
 	{
 		bGameDataLoaded = true;
-	}
+	}*/
 
-	const TArray<bool>& GetAchievementsArray() const
+	//const TArray<bool>& GetAchievementsArray() const
+	//{
+	//	return CurrentSaveGame->AchievementsArray;
+	//}
+
+	//void SetAchievementsArray(const TArray<bool>& NewAchievementsArray)
+	//{
+	//	CurrentSaveGame->AchievementsArray = NewAchievementsArray;
+	//}
+	void SetLevelHighScore_Implementation(const int32 NewHighScoreArray);
+	
+	/*
+	const int32 GetSaveCount() const
 	{
-		return AchievementsArray;
+		return CurrentSaveGame->SaveCount;
 	}
-
-	void SetAchievementsArray(const TArray<bool>& NewAchievementsArray)
+	void SetSaveCount_Implementation(const int32 NewSaveCount)
 	{
-		AchievementsArray = NewAchievementsArray;
-	}
+		CurrentSaveGame->SaveCount = NewSaveCount;
+	}*/
 
-
-	const TArray<bool>& GetUnlockedArray() const
+	/*const FDateTime& GetLastSaveTime() const
 	{
-		return UnlockedArray;
+		return LastSaveTime;
 	}
-
-	void SetUnlockedArray(const TArray<bool>& NewUnlockedArray)
+	void SetLastSaveTime(const FDateTime NewSaveTime)
 	{
-		UnlockedArray = NewUnlockedArray;
-	}
+		LastSaveTime = NewSaveTime;
+	}*/
 
-
-	const TArray<int32>& GetHighScoreArray() const
+#pragma region DataTablesFunctions
+	const FString GetInterestingFact_Implementation(int32 &FactIndex) const
 	{
-		return HighScoreArray;
-	}
+		static const FString EmptyString;
+		if (InterestingFacts.IsEmpty())
+		{
+			FactIndex = INDEX_NONE;
+			return EmptyString;
+		}
+		FactIndex = FMath::Clamp(FactIndex, 0, InterestingFacts.Num() - 1);
+		return InterestingFacts[FactIndex];
 
-	void SetHighScoreArray(const TArray<int32>& NewHighScoreArray)
+		//check(!InterestingFacts.IsEmpty());
+		//FactIndex = FMath::Clamp(FactIndex, 0, InterestingFacts.Num() - 1);
+		//check(InterestingFacts.IsValidIndex(FactIndex));
+		//return InterestingFacts[FactIndex];
+
+		//FactIndex = FMath::Clamp(FactIndex, 0, InterestingFacts.Num()-1);
+		//check(InterestingFacts.IsValidIndex(FactIndex));
+		//return InterestingFacts[FactIndex];
+	}
+	const int32 GetInterestingFactsNum_Implementation() const
 	{
-		HighScoreArray = NewHighScoreArray;
+		return InterestingFacts.Num();
 	}
+	
+	const FString GetScreenText_Implementation(int32 TextIndex) const
+	{
+		static const FString EmptyString;
+		if (ScreenTexts.IsEmpty())
+		{
+			TextIndex = INDEX_NONE;
+			return EmptyString;
+		}
+		TextIndex = FMath::Clamp(TextIndex, 0, ScreenTexts.Num() - 1);
+		return ScreenTexts[TextIndex];
+	}
+	const FString& GetAchievmentText(int32 TextIndex) const
+	{
+		static const FString EmptyString;
+		if (AchievementTexts.IsEmpty())
+		{
+			TextIndex = INDEX_NONE;
+			return EmptyString;
+		}
+		TextIndex = FMath::Clamp(TextIndex, 0, AchievementTexts.Num() - 1);
+		return AchievementTexts[TextIndex];
+	}
+	/*const FIntPoint GetStarLimits(int32 Highscore) const
+	{
+		static const FString EmptyString;
+		if (AchievementTexts.IsEmpty())
+		{
+			TextIndex = INDEX_NONE;
+			return EmptyString;
+		}
+		TextIndex = FMath::Clamp(TextIndex, 0, AchievementTexts.Num() - 1);
+		return AchievementTexts[TextIndex];
+	}*/
+	
 
+	int32 GetTwoStarLimit_Implementation(int32 Level) const
+	{
+		if (TwoStarLimits.IsEmpty())
+		{			
+			return 0;
+		}
+		return TwoStarLimits[Level];
+	}
+	int32 GetThreeStarLimit_Implementation(int32 Level) const
+	{
+		if (ThreeStarLimits.IsEmpty())
+		{
+			return 0;
+		}
+		return ThreeStarLimits[Level];
+	}
+#pragma endregion DataTablesFunctions
+	
 
 private:
+
+	//UPROPERTY()
+	//UJumpyFrogsSaveGame* CurrentSaveGame;
+	TObjectPtr<UJumpyFrogsSaveGame> CurrentSaveGame;
+
+	UFUNCTION()
+	bool LoadPlayerData_Implementation();
+	UFUNCTION()
+	void SavePlayerData();
+
 	bool bGameDataLoaded = false;
+
+#pragma region InterfaceFunctions
+
+	/*void UpdateGameInstanceFromSave_Implementation(
+		const bool bIsSoundOnNew,
+		const EGameLanguage NewLanguage,
+		const TArray<bool>& NewAchievementsArray,
+		const TArray<bool>& NewUnlockedArray,
+		const TArray<int32>& NewHighScoreArray,
+		const int32 NewSaveCount,
+		const FDateTime NewLastSaveTime)
+	{
+		bIsSoundOn = bIsSoundOnNew;
+		Language = NewLanguage;
+		AchievementsArray = NewAchievementsArray;
+		UnlockedArray = NewUnlockedArray;
+		HighScoreArray = NewHighScoreArray;
+		SaveCount = NewSaveCount;
+		LastSaveTime = NewLastSaveTime;
+		bGameDataLoaded = true;
+	}*/
+
+	bool IsLevelUnlocked_Implementation(const int32 Level) const;
+
+	void SetLevelUnlocked_Implementation(const int32 Level);
+	int32 GetLevelHighScore_Implementation(const int32 Level) const;
+
+	void LoadStarLimits();
+	void LoadTheTips();
+
+	void LoadScreenTexts();
+	void LoadTextsAtStart();
+	void LoadRatingLimits();
+	//void LoadScrOff();
+
+#pragma endregion InterfaceFunctions
+
+#pragma region DataTables
+	TArray <FString> InterestingFacts;
+	TArray<FString> ScreenTexts;
+	TArray<FString> AchievementTexts;
+
+	TArray <int32> TwoStarLimits;
+	TArray <int32> ThreeStarLimits;
+
+	UDataTable* RatingStarsDT;
+	UDataTable* LibDataTable;
+	UDataTable* LibDataTableSlovenian;
+	UDataTable* LibDataTableChinese;
+	UDataTable* LibDataTableTrChinese;
+	UDataTable* ScreenTextDataTable;
+	UDataTable* AchDT;
+#pragma endregion DataTables
+	
+
+	
+	//UPROPERTY()
+	EGameLanguage Language = EGameLanguage::USEnglish;
+
+	
 
 	//uint8 Language = 0;
 	//bool bIsSoundOn = true;
 	int32 CurrentLevel = 1;
 
-	UPROPERTY()
-	bool bIsSoundOn = true;
-	UPROPERTY()
-	uint8 Language = 0;
-	UPROPERTY()
+	/*UPROPERTY()
+	bool bIsSoundOn = true;*/
+	//UPROPERTY()
+	//uint8 Language = 0;
+	/*UPROPERTY()
 	TArray<bool> AchievementsArray;
 	UPROPERTY()
 	TArray<bool> UnlockedArray;
 	UPROPERTY()
-	TArray<int32> HighScoreArray;
+	TArray<int32> HighScoreArray;*/
 	
+
+	//UPROPERTY()
+	//int32 SaveCount = 0;
+
+	//UPROPERTY()
+	//FDateTime LastSaveTime;
+
+
+
 
 	//Hud variables_:
 	//bool IsSaveProgressOn;
@@ -146,6 +302,8 @@ private:
 	//TArray<int32> FlowerColors;
 
 	
+	
+
 	////FString Language;
 	//int32 SelLang = 1;
 	//FVector2D FlagUVPos;
