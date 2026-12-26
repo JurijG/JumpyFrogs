@@ -1,11 +1,11 @@
-// Copyright(c) 2011-2026 Jurij Gantar. All Rights Reserved.
+// Copyright(c) 2011-2026 Jurij Gantar. All Rights Reserved.#include "UI/GameplayHUD.h"
 
 
 #include "GameModes/GameplayGameMode.h"
 
 //#include "Pawns/PlayerPawn.h"
 #include "Controllers/GameplayPlayerController.h"
-#include "UI/JumpyFrogsHUD.h"
+#include "UI/GameplayHUD.h"
 #include "UObject/ConstructorHelpers.h"
 
 #include "Actors/Frog.h"
@@ -72,7 +72,7 @@ AGameplayGameMode::AGameplayGameMode()
 	//DefaultPawnClass = APlayerPawn::StaticClass();
 	DefaultPawnClass = nullptr;
 	PlayerControllerClass = AGameplayPlayerController::StaticClass();
-	HUDClass = AJumpyFrogsHUD::StaticClass();
+	HUDClass = AGameplayHUD::StaticClass();
 	GameStateClass = AJumpyFrogsGameState::StaticClass();
 
 	// Structure to hold one-time initialization
@@ -153,36 +153,36 @@ int32 AGameplayGameMode::GetScore_Implementation() const
 {
 	return Score;
 }
-
-TArray<bool> AGameplayGameMode::GetUnlockedArray_Implementation() const
-{
-	return UnlockedArray;
-}
-
-TArray<int32> AGameplayGameMode::GetHighScoreArray_Implementation() const
-{
-	return HighScoreArray;
-}
-
-bool AGameplayGameMode::GetBlockClicks_Implementation() const
-{
-	return bBlockClicks;
-}
-
-bool AGameplayGameMode::GetAchievementUnlocked_Implementation() const
-{
-	return bAchievementUnlocked;
-}
-
-bool AGameplayGameMode::GetNewLevUnlocked_Implementation() const
-{
-	return bNewLevUnlocked;
-}
-
-int32 AGameplayGameMode::GetAchIndex_Implementation() const
-{
-	return AchIndex;
-}
+//
+//TArray<bool> AGameplayGameMode::GetUnlockedArray_Implementation() const
+//{
+//	return UnlockedArray;
+//}
+//
+//TArray<int32> AGameplayGameMode::GetHighScoreArray_Implementation() const
+//{
+//	return HighScoreArray;
+//}
+//
+//bool AGameplayGameMode::GetBlockClicks_Implementation() const
+//{
+//	return bBlockClicks;
+//}
+//
+//bool AGameplayGameMode::GetAchievementUnlocked_Implementation() const
+//{
+//	return bAchievementUnlocked;
+//}
+//
+//bool AGameplayGameMode::GetNewLevUnlocked_Implementation() const
+//{
+//	return bNewLevUnlocked;
+//}
+//
+//int32 AGameplayGameMode::GetAchIndex_Implementation() const
+//{
+//	return AchIndex;
+//}
 
 bool AGameplayGameMode::IsMoveValidCheck_Implementation(const FVector Location)
 {
@@ -457,6 +457,7 @@ void AGameplayGameMode::SpawnFrogsAndProps()
 			//Level = 100;
 			TArray<FLevelsDataList*> SpawnLevelsList;
 			TArray<FTelAndBombsDataList*> TelAndBombsList;
+			
 			SpawnLevelsDT->GetAllRows<FLevelsDataList>("Some Debug Message String if Fails", SpawnLevelsList);
 			TelAndBombsDT->GetAllRows<FTelAndBombsDataList>("Some Debug Message String if Fails", TelAndBombsList);
 
@@ -522,35 +523,12 @@ void AGameplayGameMode::SpawnFrogsAndProps()
 
 #pragma endregion
 
-
-void AGameplayGameMode::ResetGameData()
+void AGameplayGameMode::LoadMap_Implementation()
 {
-	for (int32 i = 0; i < JumpyFrogs::MaxLevels + 1; ++i)
-	{
-		HighScoreArray[i] = 0; //Set all levels highscore to 0, then we load in if savefile exists
-	}
-
-	UnlockedArray[0] = false;
-	for (int32 i = 1; i < JumpyFrogs::MaxLevels + 1; ++i)
-	{
-		UnlockedArray[i] = true; //change to true to make save system work properly
-	}
-	//NumGemsCollected = 43;
-	//PlayerLocation = FVector(448.0f, 672.0f, 278.0f);
-	//AchievementsArray.Add(FRotator(448.0f, 672.0f, 278.0f));
-	//FString Path = FPaths::GameDir();
-	SaveGameDataToFile(); //SaveGameDataToFile("C:\\JumpyFrogsSaves\\SaveData\\jumpyfrogs.save");
-	AchievementsArray = { false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false };
-	//TODO: here you should add the order to also delete achievements from the game center and or google play
-}
-
-
-void AGameplayGameMode::LoadLevel_Implementation()
-{
-
+	UGameplayStatics::OpenLevel(this, FName(*(GetWorld()->GetName())), false);
 	/*UJumpyFrogsGameInstance* GameInstanceReference = Cast<UJumpyFrogsGameInstance>(GetWorld()->GetGameInstance());
 	GameInstanceReference->Level = LevelNumber;*/
-	LoadMap();
+	//LoadMap();
 }
 void AGameplayGameMode::CastWizardFrogSpell_Implementation(AActor* WizardFrog)
 {
@@ -640,51 +618,30 @@ TArray<AActor*> AGameplayGameMode::GetFrogsInRadius(const FVector& Center, float
 	}
 	return Result;
 }
-
-void AGameplayGameMode::LoadMap()
-{
-	/*UJumpyFrogsGameInstance* GI = (UJumpyFrogsGameInstance*)GetWorld()->GetGameInstance();
-	int32 Level = 1;
-	if (GI)
-	{
-		Level = 1;
-		TArray<FLevelsDataList*> SpawnLevelsList;
-		//TArray<FTelAndBombsDataList*> TelAndBombsList;
-		SpawnLevelsDT->GetAllRows<FLevelsDataList>("Some Debug Message String if Fails", SpawnLevelsList);
-		//TelAndBombsDT->GetAllRows<FTelAndBombsDataList>("Some Debug Message String if Fails", TelAndBombsList);
-		UE_LOG(LogTemp, Warning, TEXT("LOAD LEVEL: %s"), *FString::FromInt(Level));
-		UGameplayStatics::OpenLevel(this, FName(*(GetWorld()->GetName())), false);
-
-	}
-	else
-	{
-		UE_LOG(LogTemp, Warning, TEXT("LoadMap()->UJumpyFrogsGameInstance is not valid!"));
-	}*/
-	if (UObject* GI = (UObject*)GetWorld()->GetGameInstance())
-	{
-		if (GI->Implements<UJumpyFrogsGameInstanceInterface>())
-		{
-			//if (!IJumpyFrogsGameInstanceInterface::Execute_LoadPlayerData(GI))
-			//UJumpyFrogsGameInstance* GI = (UJumpyFrogsGameInstance*)GetWorld()->GetGameInstance();
-			IJumpyFrogsGameInstanceInterface::Execute_LoadPlayerData(GI);
-			int32 Level = 1;
-			Level = 1;
-			TArray<FLevelsDataList*> SpawnLevelsList;
-			//TArray<FTelAndBombsDataList*> TelAndBombsList;
-			SpawnLevelsDT->GetAllRows<FLevelsDataList>("Some Debug Message String if Fails", SpawnLevelsList);
-			//TelAndBombsDT->GetAllRows<FTelAndBombsDataList>("Some Debug Message String if Fails", TelAndBombsList);
-			UE_LOG(LogTemp, Warning, TEXT("LOAD LEVEL: %s"), *FString::FromInt(Level));
-			UGameplayStatics::OpenLevel(this, FName(*(GetWorld()->GetName())), false);
-
-		}
-		else
-		{
-			UE_LOG(LogTemp, Warning, TEXT("LoadMap()->UJumpyFrogsGameInstance is not valid!"));
-		}
-	}
-}
+//
+//void AGameplayGameMode::LoadMap()
+//{
 //	UGameplayStatics::OpenLevel(this, FName(*(GetWorld()->GetName())), false);
-//  UGameplayStatics::OpenLevel(this, FName(*(GetWorld()->GetName() + "?listen?game=AGameplayGameMode ")), false);
+//	/*if (UObject* GI = (UObject*)GetWorld()->GetGameInstance())
+//	{
+//		if (GI->Implements<UJumpyFrogsGameInstanceInterface>())
+//		{
+//			const int32 Level = IJumpyFrogsGameInstanceInterface::Execute_GetCurrentLevel(GI);
+//			UE_LOG(LogTemp, Warning, TEXT("LOAD LEVEL: %s"), *FString::FromInt(Level));
+//			UGameplayStatics::OpenLevel(this, FName(*(GetWorld()->GetName())), false);
+//		}
+//		else
+//		{
+//			UE_LOG(LogTemp, Error, TEXT("LoadMap()->GameInstance does not implement UJumpyFrogsGameInstanceInterface!"));
+//		}
+//	}
+//	else
+//	{
+//		UE_LOG(LogTemp, Error, TEXT("LoadMap()->UJumpyFrogsGameInstance is not valid!"));
+//	}*/
+//}
+////	UGameplayStatics::OpenLevel(this, FName(*(GetWorld()->GetName())), false);
+////  UGameplayStatics::OpenLevel(this, FName(*(GetWorld()->GetName() + "?listen?game=AGameplayGameMode ")), false);
 
 void AGameplayGameMode::SetAudioPlayerWPtr()
 {

@@ -11,7 +11,7 @@
 #include "Actors/JumpVisualizer.h"
 #include "Interfaces/FrogInterface.h"
 #include "Interfaces/EmptySlotInterface.h"
-#include "Interfaces/GameModeInterface.h"
+#include "Interfaces/GameplayGameModeInterface.h"
 #include "Interfaces/TeleporterInterface.h"
 #include "SharedData.h"
 
@@ -23,7 +23,7 @@
 #include "UObject/ConstructorHelpers.h"
 #include "GameModes/JumpyFrogsGameState.h"
 
-#include "UI/JumpyFrogsHUD.h"
+#include "UI/GameplayHUD.h"
 #include "Engine/Engine.h"
 #include "Engine/GameViewportClient.h"
 
@@ -122,11 +122,11 @@ void AGameplayPlayerController::BeginPlay()
     Super::BeginPlay();
     UE_LOG(LogTemp, Warning, TEXT("TetromensionMenuPlayerController BeginPlay"));
 
-    AActor* MenuCamera = UGameplayStatics::GetActorOfClass(GetWorld(), ACameraActor::StaticClass());
+   /* AActor* MenuCamera = UGameplayStatics::GetActorOfClass(GetWorld(), ACameraActor::StaticClass());
     if (MenuCamera)
     {
         SetViewTarget(MenuCamera);
-    }
+    }*/
 }
 
 //void AGameplayPlayerController::BeginPlay()
@@ -164,11 +164,11 @@ void AGameplayPlayerController::UpdateTouchOrClick()
                         {
                             if (UObject* GM = (UObject*)GetWorld()->GetAuthGameMode())
                             {
-                                if (GM->Implements<UGameModeInterface>())
+                                if (GM->Implements<UGameplayGameModeInterface>())
                                 {
 
                                     EnableDisableInput(true);
-                                    IGameModeInterface::Execute_CastWizardFrogSpell(GM, HitActor);
+                                    IGameplayGameModeInterface::Execute_CastWizardFrogSpell(GM, HitActor);
                                     FTimerHandle rstvz;
                                     GetWorld()->GetTimerManager().SetTimer(rstvz, this, &AGameplayPlayerController::ResetVizualizer, 0.01f, false);
                                     //ResetVizualizer();
@@ -240,7 +240,7 @@ void AGameplayPlayerController::UpdateJumpVisualizer()
                             {
                                 if (UObject* GM = (UObject*)GetWorld()->GetAuthGameMode())
                                 {
-                                    if (GM->Implements<UGameModeInterface>())
+                                    if (GM->Implements<UGameplayGameModeInterface>())
                                     {
                                         //if we already have pre planned jump, get last marked slot location, so we take the previous Jump end location for next move, where frog will be located after jump is executed
                                         FVector StartLocation = MarkedSlots.Num() > 0 ? MarkedSlots[MarkedSlots.Num() - 1] : JumpVisualizer->GetActorLocation();
@@ -250,7 +250,7 @@ void AGameplayPlayerController::UpdateJumpVisualizer()
                                         FVector MidLoc = (StartLocation + SlotLocation) / 2;
                                         if (FVector::Distance(StartLocation, SlotLocation) < 503.f && !CheckIfFrogAlreadyAdded(MidLoc))
                                         {
-                                            if (IGameModeInterface::Execute_IsMoveValidCheck(GM, MidLoc))
+                                            if (IGameplayGameModeInterface::Execute_IsMoveValidCheck(GM, MidLoc))
                                             {
                                                 MarkedSlots.Add(SlotLocation);
                                                 // MappedJumps.Add(SlotLocation, ESlotType::Normal);
@@ -292,7 +292,7 @@ void AGameplayPlayerController::UpdateJumpVisualizer()
                                 {
                                     if (UObject* GM = (UObject*)GetWorld()->GetAuthGameMode())
                                     {
-                                        if (GM->Implements<UGameModeInterface>())
+                                        if (GM->Implements<UGameplayGameModeInterface>())
                                         {
                                             //if we already have pre planned jump, get last marked slot location, so we take the previous Jump end location for next move, where frog will be located after jump is executed
                                             FVector StartLocation = MarkedSlots.Num() > 0 ? MarkedSlots[MarkedSlots.Num() - 1] : JumpVisualizer->GetActorLocation();
@@ -302,7 +302,7 @@ void AGameplayPlayerController::UpdateJumpVisualizer()
                                             FVector MidLoc = (StartLocation + Start) / 2;
                                             if (FVector::Distance(StartLocation, Start) < 503.f && !CheckIfFrogAlreadyAdded(MidLoc))
                                             {
-                                                if (IGameModeInterface::Execute_IsMoveValidCheck(GM, MidLoc))
+                                                if (IGameplayGameModeInterface::Execute_IsMoveValidCheck(GM, MidLoc))
                                                 {
                                                     MarkedSlots.Add(Start);
                                                     // MarkedTeleporterLoc.Add(Start);
@@ -476,9 +476,9 @@ void AGameplayPlayerController::MouseOrTouchEnd()
         ////Spawn EmptySlots in places where frogs dissapear
         //if (UObject* GM = (UObject*)GetWorld()->GetAuthGameMode())
         //{
-        //    if (GM->Implements<UGameModeInterface>())
+        //    if (GM->Implements<UGameplayGameModeInterface>())
         //    {
-        //        IGameModeInterface::Execute_RemoveFrogsAndAddSlots(GM, JumpVisualizer->GetActorLocation(), MarkedSlots);
+        //        IGameplayGameModeInterface::Execute_RemoveFrogsAndAddSlots(GM, JumpVisualizer->GetActorLocation(), MarkedSlots);
         //    }
         //}
     }

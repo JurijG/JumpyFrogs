@@ -6,7 +6,7 @@
 #include "GameFramework/HUD.h"
 #include "Engine/DataTable.h"
 //#include "TextProperty.h"
-#include "JumpyFrogsHUD.generated.h"
+#include "GameplayHUD.generated.h"
 
 /**
  *
@@ -23,11 +23,11 @@ enum class EGameplayScreen : uint8
 
 
 UCLASS()
-class JUMPYFROGS_API AJumpyFrogsHUD : public AHUD
+class JUMPYFROGS_API AGameplayHUD : public AHUD
 {
 	GENERATED_BODY()
 	
-	AJumpyFrogsHUD();
+	AGameplayHUD();
 
 public:
 	//void FirstSave();
@@ -37,12 +37,19 @@ protected:
 
 	//const FHUDHitBox* GetHitBoxAtCoordinates(FVector2D InHitLocation, bool bConsumingInput = false) const;
 	EGameplayScreen CurrentScreen = EGameplayScreen::Playing;
-	TArray <bool> UnlockedArray;
-	TArray <int32> HighScoreArray;
+	//TArray <bool> UnlockedArray;
+	//TArray <int32> HighScoreArray;
 	//int32 PlayTime;
 	//CurrentLevel
-	uint16 Score = 0;
+	int32 Score = 0;
+	int32 HighScore = 0;
+
 	//int32 TimeBonus; //TODO:REmove time entirely
+	bool bIsNextLevelUnlocked = false;
+
+	//bool bTeleportersUnlocked = false;
+	bool bWizardsUnlocked = false;
+	bool bTeleportedWizardsUnlocked = false;
 
 	bool bBlockClicks = true;
 	bool bAchievementUnlocked = false;
@@ -50,7 +57,7 @@ protected:
 	int32 AchIndex = 0;
 
 
-	//virtual void BeginPlay() override;
+	virtual void BeginPlay() override;
 
 	
 
@@ -166,7 +173,7 @@ UFUNCTION(BlueprintImplementableEvent, category = JumpyFrogsHUD_BP)
 
 	//int32 CurrentLevel;
 
-	void LoadLevel();
+	void LoadGameplayMap();
 	void LoadMainMenuMap();
 
 	//FVector2D SD;
@@ -186,8 +193,10 @@ UFUNCTION(BlueprintImplementableEvent, category = JumpyFrogsHUD_BP)
 	//UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = JumpyFrogs)//used for sharing image to facebook temporary image variable
 	//	UTexture2D* ScreenShot;
 
-	TArray <int32> HS2StarsLimitArray;
-	TArray <int32> HS3StarsLimitArray;
+	//TArray <int32> HS2StarsLimitArray; //remove, we only need current level highscore limits
+	//TArray <int32> HS3StarsLimitArray; //remove, we only need current level highscore limits
+	int32 TwoStarsLimit; //remove, we only need current level highscore limits
+	int32 ThreeStarsLimit; //remove, we only need current level highscore limits
 
 	bool bShowNormalAch;
 	bool bShowGlobAch;
@@ -277,7 +286,7 @@ private:
 	//bool bShowLangSel = false;
 	//bool bShowChineseSel = false;
 
-	bool bSoundOn = true;
+	//bool bSoundOn = true;
 
 	//FVector2D FlagUVPos = FVector2D::ZeroVector;
 	//uint8 SelLang = 0;
@@ -318,7 +327,7 @@ private:
 	UTexture2D* PlayLevelMenu_3;
 	UTexture2D* PlayLevelMenu_4;
 	//class UTexture2D* Classic_Background;
-	void TurnSoundOnOff();
+	//void TurnSoundOnOff();
 	void LoadScreenTexts();
 	void LoadRatingLimits();
 	UDataTable* RatingStarsDT;

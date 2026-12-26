@@ -1,8 +1,8 @@
 
 #include "Actors/CameraManager.h"
-#include "Kismet/GameplayStatics.h"
-#include "GameModes/JumpyFrogsGameMode.h"
-#include "GameInstances/JumpyFrogsGameInstance.h"
+//#include "Kismet/GameplayStatics.h"
+//#include "GameModes/JumpyFrogsGameMode.h"
+//#include "GameInstances/JumpyFrogsGameInstance.h"
 #include "Engine/World.h"
 #include "TimerManager.h"
 // Sets default values
@@ -25,7 +25,7 @@ ACameraManager::ACameraManager()
 void ACameraManager::BeginPlay()
 {
 	Super::BeginPlay();
-	class AJumpyFrogsGameMode* GameModeReference = (AJumpyFrogsGameMode*)GetWorld()->GetAuthGameMode();
+	//class AJumpyFrogsGameMode* GameModeReference = (AJumpyFrogsGameMode*)GetWorld()->GetAuthGameMode();
 	//GameModeReference->CamDirector = this;
 	//GameInstanceReference = (UJumpyFrogsGameInstance*)GetWorld()->GetGameInstance();
 	/*FTimerHandle ch334;

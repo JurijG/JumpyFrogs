@@ -13,7 +13,7 @@
 #include "Materials/Material.h"
 #include "Materials/MaterialInstance.h"
 
-#include "Interfaces/GameModeInterface.h"
+#include "Interfaces/GameplayGameModeInterface.h"
 #include "Engine/World.h"
 #include "Animation/AnimInstance.h"
 //#include "SharedData.h"
@@ -959,7 +959,7 @@ void AFrog::JumpAway_Implementation()
 
 			if (UObject* GM = (UObject*)GetWorld()->GetAuthGameMode())
 			{
-				if (GM->Implements<UGameModeInterface>())
+				if (GM->Implements<UGameplayGameModeInterface>())
 				{
 					/*	FVector First = MarkedSlots[0];
 						FVector Second = MarkedSlots[1];
@@ -969,8 +969,8 @@ void AFrog::JumpAway_Implementation()
 
 					/*(X = 448.000000, Y = 448.000000, Z = 202.000000)
 					(X = 546.319990, Y = 551.376322, Z = 193.396221)*/
-					IGameModeInterface::Execute_SetupSplashEffect(GM, WaterSplashLoc);
-					//IGameModeInterface::Execute_AddSlot(GM, (MarkedSlots[CurrentJumpIndex]));
+					IGameplayGameModeInterface::Execute_SetupSplashEffect(GM, WaterSplashLoc);
+					//IGameplayGameModeInterface::Execute_AddSlot(GM, (MarkedSlots[CurrentJumpIndex]));
 				}
 			}
 		}
@@ -1007,14 +1007,14 @@ void AFrog::BeginPlay()
 //
 //	if (UObject* GM = (UObject*)GetWorld()->GetAuthGameMode())
 //	{
-//		if (GM->Implements<UGameModeInterface>())
+//		if (GM->Implements<UGameplayGameModeInterface>())
 //		{
 //			/*	FVector First = MarkedSlots[0];
 //				FVector Second = MarkedSlots[1];
 //
 //				FVector test = (First + Second) /2;*/
-//			IGameModeInterface::Execute_RemoveFrogAddSlot(GM, MarkedSlots[CurrentJumpIndex - 1], MarkedSlots[CurrentJumpIndex]);
-//			//IGameModeInterface::Execute_AddSlot(GM, (MarkedSlots[CurrentJumpIndex]));
+//			IGameplayGameModeInterface::Execute_RemoveFrogAddSlot(GM, MarkedSlots[CurrentJumpIndex - 1], MarkedSlots[CurrentJumpIndex]);
+//			//IGameplayGameModeInterface::Execute_AddSlot(GM, (MarkedSlots[CurrentJumpIndex]));
 //		}
 //	}
 //
@@ -1024,14 +1024,14 @@ void AFrog::BeginPlay()
 //	}
 //	else if (UObject* GM = (UObject*)GetWorld()->GetAuthGameMode())
 //	{
-//		if (GM->Implements<UGameModeInterface>())
+//		if (GM->Implements<UGameplayGameModeInterface>())
 //		{
 //			/*	FVector First = MarkedSlots[0];
 //				FVector Second = MarkedSlots[1];
 //
 //				FVector test = (First + Second) /2;*/
-//			IGameModeInterface::Execute_FrogJumpingEnded(GM);
-//			//IGameModeInterface::Execute_AddSlot(GM, (MarkedSlots[CurrentJumpIndex]));
+//			IGameplayGameModeInterface::Execute_FrogJumpingEnded(GM);
+//			//IGameplayGameModeInterface::Execute_AddSlot(GM, (MarkedSlots[CurrentJumpIndex]));
 //		}
 //
 //	}
@@ -1051,9 +1051,9 @@ void AFrog::SpellCastTeleportOut_Implementation()
 	if (World)
 	{
 		UObject* GM = (UObject*)World->GetAuthGameMode();
-		if (GM && GM->Implements<UGameModeInterface>())
+		if (GM && GM->Implements<UGameplayGameModeInterface>())
 		{
-			IGameModeInterface::Execute_FrogsTeleportOut(GM, this);
+			IGameplayGameModeInterface::Execute_FrogsTeleportOut(GM, this);
 		}
 	}
 }
@@ -1065,9 +1065,9 @@ void AFrog::OnAnyMontageEnded(UAnimMontage* Montage, bool bInterrupted)
 	{
 		if (UObject* GM = (UObject*)GetWorld()->GetAuthGameMode())
 		{
-			if (GM->Implements<UGameModeInterface>())
+			if (GM->Implements<UGameplayGameModeInterface>())
 			{
-				IGameModeInterface::Execute_FrogsTeleportOut(GM, this);
+				IGameplayGameModeInterface::Execute_FrogsTeleportOut(GM, this);
 			}
 		}
 	}
@@ -1076,14 +1076,14 @@ void AFrog::OnAnyMontageEnded(UAnimMontage* Montage, bool bInterrupted)
 		CurrentJumpIndex++;
 		if (UObject* GM = (UObject*)GetWorld()->GetAuthGameMode())
 		{
-			if (GM->Implements<UGameModeInterface>())
+			if (GM->Implements<UGameplayGameModeInterface>())
 			{
 				/*	FVector First = MarkedSlots[0];
 					FVector Second = MarkedSlots[1];
 
 					FVector test = (First + Second) /2;*/
-				IGameModeInterface::Execute_RemoveFrogAddSlot(GM, MarkedSlots[CurrentJumpIndex - 1], MarkedSlots[CurrentJumpIndex]);
-				//IGameModeInterface::Execute_AddSlot(GM, (MarkedSlots[CurrentJumpIndex]));
+				IGameplayGameModeInterface::Execute_RemoveFrogAddSlot(GM, MarkedSlots[CurrentJumpIndex - 1], MarkedSlots[CurrentJumpIndex]);
+				//IGameplayGameModeInterface::Execute_AddSlot(GM, (MarkedSlots[CurrentJumpIndex]));
 			}
 		}
 		SetActorLocation(MarkedSlots[CurrentJumpIndex]);
@@ -1093,14 +1093,14 @@ void AFrog::OnAnyMontageEnded(UAnimMontage* Montage, bool bInterrupted)
 		}
 		else if (UObject* GM = (UObject*)GetWorld()->GetAuthGameMode())
 		{
-			if (GM->Implements<UGameModeInterface>())
+			if (GM->Implements<UGameplayGameModeInterface>())
 			{
 				/*	FVector First = MarkedSlots[0];
 				FVector Second = MarkedSlots[1];
 
 				FVector test = (First + Second) /2;*/
-				IGameModeInterface::Execute_FrogJumpingEnded(GM, this, MarkedSlots[CurrentJumpIndex - 1]);
-				//IGameModeInterface::Execute_AddSlot(GM, (MarkedSlots[CurrentJumpIndex]));
+				IGameplayGameModeInterface::Execute_FrogJumpingEnded(GM, this, MarkedSlots[CurrentJumpIndex - 1]);
+				//IGameplayGameModeInterface::Execute_AddSlot(GM, (MarkedSlots[CurrentJumpIndex]));
 			}
 		}
 	//}

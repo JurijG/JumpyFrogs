@@ -4,11 +4,11 @@
 
 #include "CoreMinimal.h"
 #include "UObject/Interface.h"
-#include "GameModeInterface.generated.h"
+#include "GameplayGameModeInterface.generated.h"
 
 // This class does not need to be modified.
 UINTERFACE(MinimalAPI)
-class UGameModeInterface : public UInterface
+class UGameplayGameModeInterface : public UInterface
 {
 	GENERATED_BODY()
 };
@@ -16,7 +16,7 @@ class UGameModeInterface : public UInterface
 /**
  * 
  */
-class JUMPYFROGS_API IGameModeInterface
+class JUMPYFROGS_API IGameplayGameModeInterface
 {
 	GENERATED_BODY()
 
@@ -30,7 +30,7 @@ public:
 	bool ShouldTeleport(FVector FrogLoc) const;*/
 
 	UFUNCTION(BlueprintNativeEvent)
-	void LoadLevel();
+	void LoadMap();
 	UFUNCTION(BlueprintNativeEvent)
 	void LoadMainMenu();
 
@@ -65,26 +65,26 @@ public:
 	UFUNCTION(BlueprintNativeEvent)
 	void DisableInput(const bool bDisabled);
 
-	UFUNCTION(BlueprintNativeEvent)
+	/*UFUNCTION(BlueprintNativeEvent)
 	TArray<bool> GetUnlockedArray() const;
 
 	UFUNCTION(BlueprintNativeEvent)
-	TArray<int32> GetHighScoreArray() const;
+	TArray<int32> GetHighScoreArray() const;*/
 
 	/*UFUNCTION(BlueprintNativeEvent)
 	int32 GetCurrentLevel() const;*/
 
-	UFUNCTION(BlueprintNativeEvent)
-	bool GetAchievementUnlocked() const;
+	/*UFUNCTION(BlueprintNativeEvent)
+	bool GetAchievementUnlocked() const;*/
 
-	UFUNCTION(BlueprintNativeEvent)
-	bool GetBlockClicks() const;
+	//UFUNCTION(BlueprintNativeEvent)
+	//bool GetBlockClicks() const;
 
-	UFUNCTION(BlueprintNativeEvent)
-	bool GetNewLevUnlocked() const;
+	/*UFUNCTION(BlueprintNativeEvent)
+	bool GetNewLevUnlocked() const;*/
 
-	UFUNCTION(BlueprintNativeEvent)
-	int32 GetAchIndex() const;
+	/*UFUNCTION(BlueprintNativeEvent)
+	int32 GetAchIndex() const;*/
 
 	UFUNCTION(BlueprintNativeEvent)
 	void CastWizardFrogSpell(AActor* WizardFrog);

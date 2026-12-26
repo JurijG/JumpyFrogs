@@ -23,10 +23,10 @@ void AJumpyFrogsPlayerController::BeginPlay()
     Super::BeginPlay();
     UE_LOG(LogTemp, Warning, TEXT("AJumpyFrogsPlayerController BeginPlay, setting camera view"));
 
-    AActor* MenuCamera = UGameplayStatics::GetActorOfClass(GetWorld(), ACameraActor::StaticClass());
-    if (MenuCamera)
+    AActor* Camera = UGameplayStatics::GetActorOfClass(GetWorld(), ACameraActor::StaticClass());
+    if (Camera)
     {
-        SetViewTarget(MenuCamera);
+        SetViewTarget(Camera);
     }
 }
 

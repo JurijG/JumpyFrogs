@@ -206,19 +206,19 @@ void UJumpyFrogsGameInstance::LoadTextsAtStart()
 
 	//if (UObject* GM = (UObject*)GetWorld()->GetAuthGameMode())
 	//{
-	//	if (GM->Implements<UGameModeInterface>())
+	//	if (GM->Implements<UGameplayGameModeInterface>())
 	//	{
-	//		UnlockedArray = IGameModeInterface::Execute_GetUnlockedArray(GM);
-	//		//HighScoreArray = IGameModeInterface::Execute_GetHighScoreArray(GM);
-	//		//PlayTime = IGameModeInterface::Execute_GetPlayTime(GM);
-	//		//CurrentLevel = IGameModeInterface::Execute_GetCurrentLevel(GM);
-	//		//Score = IGameModeInterface::Execute_GetScore(GM);
-	//		//TimeBonus = IGameModeInterface::Execute_GetTimeBonus(GM);
+	//		UnlockedArray = IGameplayGameModeInterface::Execute_GetUnlockedArray(GM);
+	//		//HighScoreArray = IGameplayGameModeInterface::Execute_GetHighScoreArray(GM);
+	//		//PlayTime = IGameplayGameModeInterface::Execute_GetPlayTime(GM);
+	//		//CurrentLevel = IGameplayGameModeInterface::Execute_GetCurrentLevel(GM);
+	//		//Score = IGameplayGameModeInterface::Execute_GetScore(GM);
+	//		//TimeBonus = IGameplayGameModeInterface::Execute_GetTimeBonus(GM);
 
-	//		//bBlockClicks = IGameModeInterface::Execute_GetBlockClicks(GM);
-	//		//bAchievementUnlocked = IGameModeInterface::Execute_GetAchievementUnlocked(GM);
-	//		//bNewLevUnlocked = IGameModeInterface::Execute_GetNewLevUnlocked(GM);
-	//		//AchIndex = IGameModeInterface::Execute_GetAchIndex(GM);
+	//		//bBlockClicks = IGameplayGameModeInterface::Execute_GetBlockClicks(GM);
+	//		//bAchievementUnlocked = IGameplayGameModeInterface::Execute_GetAchievementUnlocked(GM);
+	//		//bNewLevUnlocked = IGameplayGameModeInterface::Execute_GetNewLevUnlocked(GM);
+	//		//AchIndex = IGameplayGameModeInterface::Execute_GetAchIndex(GM);
 
 	//		//UJumpyFrogsGameInstance* GameInstanceReference = Cast<UJumpyFrogsGameInstance>(GetWorld()->GetGameInstance());
 	//		//const int32 Language = Language;
@@ -227,24 +227,27 @@ void UJumpyFrogsGameInstance::LoadTextsAtStart()
 }
 bool UJumpyFrogsGameInstance::IsLevelUnlocked_Implementation(const int32 Level) const
 {
-	if (!CurrentSaveGame->UnlockedArray.IsValidIndex(Level))
+	if (!CurrentSaveGame || !CurrentSaveGame->UnlockedArray.IsValidIndex(Level))
 	{
+		UE_LOG(LogTemp, Error, TEXT("IsLevelUnlocked_Implementation->SaveGame not valid or UnlockedArray array index it not valid!"));
 		return false;
 	}
 	return CurrentSaveGame->UnlockedArray[Level];
 }
 void UJumpyFrogsGameInstance::SetLevelUnlocked_Implementation(const int32 Level)
 {
-	if (!CurrentSaveGame->UnlockedArray.IsValidIndex(Level))
+	if (!CurrentSaveGame || !CurrentSaveGame->UnlockedArray.IsValidIndex(Level))
 	{
+		UE_LOG(LogTemp, Error, TEXT("SetLevelUnlocked_Implementatio-> SaveGame not valid or UnlockedArray array index it not valid!"));
 		return;
 	}
 	CurrentSaveGame->UnlockedArray[Level] = true;
 }
 int32 UJumpyFrogsGameInstance::GetLevelHighScore_Implementation(const int32 Level) const
 {
-	if (!CurrentSaveGame->HighScoreArray.IsValidIndex(Level))
+	if (!CurrentSaveGame || !CurrentSaveGame->HighScoreArray.IsValidIndex(Level))
 	{
+		UE_LOG(LogTemp, Error, TEXT("GetLevelHighScore_Implementation->SaveGame not valid or LevelHighScore array index it not valid!"));
 		return false;
 	}
 	return CurrentSaveGame->HighScoreArray[Level];
@@ -272,7 +275,7 @@ void UJumpyFrogsGameInstance::LoadStarLimits()
 	}
 }
 
-void UJumpyFrogsGameInstance::LoadTheTips()
+void UJumpyFrogsGameInstance::LoadInterestingFacts()
 {
 	int32 Max;
 	InterestingFacts.Reset();
@@ -362,19 +365,16 @@ void UJumpyFrogsGameInstance::SetLevelHighScore_Implementation(const int32 NewHi
 	CurrentSaveGame->HighScoreArray[CurrentLevel] = NewHighScoreArray;
 }
 
-bool UJumpyFrogsGameInstance::LoadPlayerData_Implementation()
+bool UJumpyFrogsGameInstance::LoadSavedData_Implementation()
 {
 	const FString SlotName = TEXT("JumpyFrogsSave");
 	const int32 UserIndex = 0;
 
 	if (UGameplayStatics::DoesSaveGameExist(SlotName, UserIndex))
 	{
-		if (CurrentSaveGame->SaveVersion != JumpyFrogs::SaveVersion)
-		{
-			// TODO: Handle save version compatibility / migration.
-			UE_LOG(LogTemp, Error, TEXT("SaveVersion mismatch!"));
-		}
+		
 		CurrentSaveGame = Cast<UJumpyFrogsSaveGame>(UGameplayStatics::LoadGameFromSlot(SlotName, UserIndex));
+		
 		if (!CurrentSaveGame)
 		{
 			//TODO:: ask user if it's ok to create a new save file
@@ -386,10 +386,13 @@ bool UJumpyFrogsGameInstance::LoadPlayerData_Implementation()
 				I'd actually rename or back up the existing save before creating a replacement. That gives us a recovery option if the player later discovers the old file contained recoverable data.
 
 				Also, distinguish a version mismatch from corruption where possible.If the file loads successfully but has an unsupported SaveVersion, we can give a more specific message and potentially implement a migration.*/
-
-
 			UE_LOG(LogTemp, Error, TEXT("Failed to load existing save!"));
 			return false;
+		}
+		else if (CurrentSaveGame->SaveVersion != JumpyFrogs::SaveVersion)
+		{
+			// TODO: Handle save version compatibility / migration.
+			UE_LOG(LogTemp, Error, TEXT("SaveVersion mismatch!"));
 		}
 	}
 	else
@@ -404,7 +407,7 @@ bool UJumpyFrogsGameInstance::LoadPlayerData_Implementation()
 		CurrentSaveGame->Language = EGameLanguage::USEnglish;
 
 		CurrentSaveGame->AchievementsArray.Init(false, 12);
-		CurrentSaveGame->UnlockedArray.Init(false, JumpyFrogs::MaxLevels + 1);
+		CurrentSaveGame->UnlockedArray.Init(true, JumpyFrogs::MaxLevels + 1);
 		CurrentSaveGame->HighScoreArray.Init(0, JumpyFrogs::MaxLevels + 1);
 		CurrentSaveGame->UnlockedArray[0] = true;
 		CurrentSaveGame->SaveCount = 1;
@@ -429,3 +432,25 @@ void UJumpyFrogsGameInstance::SavePlayerData()
 	CurrentSaveGame->LastSaveTime = FDateTime::UtcNow();
 	UGameplayStatics::SaveGameToSlot(CurrentSaveGame, TEXT("JumpyFrogsSave"), 0);
 }
+
+
+//void AGameplayGameMode::ResetGameData()
+//{
+//	for (int32 i = 0; i < JumpyFrogs::MaxLevels + 1; ++i)
+//	{
+//		HighScoreArray[i] = 0; //Set all levels highscore to 0, then we load in if savefile exists
+//	}
+//
+//	UnlockedArray[0] = false;
+//	for (int32 i = 1; i < JumpyFrogs::MaxLevels + 1; ++i)
+//	{
+//		UnlockedArray[i] = true; //change to true to make save system work properly
+//	}
+//	//NumGemsCollected = 43;
+//	//PlayerLocation = FVector(448.0f, 672.0f, 278.0f);
+//	//AchievementsArray.Add(FRotator(448.0f, 672.0f, 278.0f));
+//	//FString Path = FPaths::GameDir();
+//	SaveGameDataToFile(); //SaveGameDataToFile("C:\\JumpyFrogsSaves\\SaveData\\jumpyfrogs.save");
+//	AchievementsArray = { false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false };
+//	//TODO: here you should add the order to also delete achievements from the game center and or google play
+//}

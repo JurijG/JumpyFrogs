@@ -8,9 +8,9 @@
 //#include "GameInstances/JumpyFrogsGameInstance.h"
 
 #include "CoreMinimal.h"
-#include "Data/JumpyFrogsConstants.h"
+//#include "Data/JumpyFrogsConstants.h"
 #include "Interfaces/JumpyFrogsGameInstanceInterface.h"
-#include "Data/GameplayEnums.h"
+//#include "Data/GameplayEnums.h"
 AMainMenuGameMode::AMainMenuGameMode()
 {
 	DefaultPawnClass = nullptr;
@@ -22,31 +22,32 @@ AMainMenuGameMode::AMainMenuGameMode()
 //{
 //	UGameplayStatics::OpenLevel(this, FName("GameMap"));
 //}
-void AMainMenuGameMode::LoadLevel_Implementation()
+void AMainMenuGameMode::LoadMap_Implementation()
 {
 	//CurrentLevel = LevelNumber;
 	/*UJumpyFrogsGameInstance* GameInstanceReference = Cast<UJumpyFrogsGameInstance>(GetWorld()->GetGameInstance());
 	GameInstanceReference->CurrentLevel = Level;*/
-	LoadMap();
-}
+	//UGameplayStatics::OpenLevel(this, FName("GameMap"));
 
-void AMainMenuGameMode::LoadMap()
-{
-	/*UJumpyFrogsGameInstance* GameInstanceReference = Cast<UJumpyFrogsGameInstance>(GetWorld()->GetGameInstance());
-	GameInstanceReference->SetCurrentLevel(Level);*/
 	UGameplayStatics::OpenLevel(this, FName("GameMap"));
-	//UGameplayStatics::OpenLevel(this, FName(*(GetWorld()->GetName())), false);
 }
+//
+//void AMainMenuGameMode::LoadMap()
+//{
+//	/*UJumpyFrogsGameInstance* GameInstanceReference = Cast<UJumpyFrogsGameInstance>(GetWorld()->GetGameInstance());
+//	GameInstanceReference->SetCurrentLevel(Level);*/
+//	UGameplayStatics::OpenLevel(this, FName("GameMap"));
+//	//UGameplayStatics::OpenLevel(this, FName(*(GetWorld()->GetName())), false);
+//}
 void AMainMenuGameMode::BeginPlay()
 {
 	if (UObject* GI = (UObject*)GetWorld()->GetGameInstance())
 	{
 		if (GI->Implements<UJumpyFrogsGameInstanceInterface>())
 		{
-			if (!IJumpyFrogsGameInstanceInterface::Execute_LoadPlayerData(GI))
+			if (!IJumpyFrogsGameInstanceInterface::Execute_LoadSavedData(GI))
 			{
-				// Load save data && Transfer values to GameInstance
-				//LoadPlayerData();
+				// TODO: maybe Handle if returned false
 			}
 
 		}

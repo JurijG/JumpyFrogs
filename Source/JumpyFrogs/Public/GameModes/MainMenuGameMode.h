@@ -3,7 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "GameFramework/GameMode.h"
+#include "JumpyFrogsGameMode.h"
 #include "Interfaces/MenuGameModeInterface.h"
 #include "MainMenuGameMode.generated.h"
 
@@ -11,9 +11,9 @@
  * 
  */
 
-class UJumpyFrogsSaveGame;
+//class UJumpyFrogsSaveGame;
 UCLASS()
-class JUMPYFROGS_API AMainMenuGameMode : public AGameModeBase, public IMenuGameModeInterface
+class JUMPYFROGS_API AMainMenuGameMode : public AJumpyFrogsGameMode, public IMenuGameModeInterface
 {
 	GENERATED_BODY()
 	
@@ -21,12 +21,11 @@ class JUMPYFROGS_API AMainMenuGameMode : public AGameModeBase, public IMenuGameM
 protected:
 	virtual void BeginPlay() override;
 	
-	
-
 	/*UPROPERTY()
 	TObjectPtr<UJumpyFrogsSaveGame> CurrentSaveGame;*/
 
 private:
-	void LoadMap();
-	void LoadLevel_Implementation();
+	
+	void LoadMap_Implementation();
+	//void LoadMap();
 };

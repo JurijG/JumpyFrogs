@@ -23,6 +23,11 @@ class JUMPYFROGS_API IJumpyFrogsGameInstanceInterface
 
 	// Add interface functions to this class. This is the class that will be inherited to implement this interface.
 public:
+	UFUNCTION(BlueprintNativeEvent)
+	void SetCurrentLevel(const int32& NewLevel);
+
+	/*UFUNCTION(BlueprintNativeEvent)
+	void NextLevel(const int32& NewLevel);*/
 
 	UFUNCTION(BlueprintNativeEvent)
 	void SetLanguage(const EGameLanguage NewLanguage);
@@ -33,6 +38,7 @@ public:
 	UFUNCTION(BlueprintNativeEvent)
 	int32 GetCurrentLevel() const;
 
+	
 	UFUNCTION(BlueprintNativeEvent)
 	bool GetIsSoundOn() const;
 
@@ -40,7 +46,7 @@ public:
 	void SetLevelHighScore(const int32 NewHighScoreArray);
 
 	UFUNCTION(BlueprintNativeEvent)
-	bool LoadPlayerData();
+	bool LoadSavedData();
 
 
 	/*UFUNCTION(BlueprintNativeEvent)
@@ -84,6 +90,9 @@ public:
 	const int32 GetInterestingFactsNum() const;
 
 	UFUNCTION(BlueprintNativeEvent)
-	const FString GetInterestingFact(int32& FactIndex) const;
+	FString GetInterestingFact(int32& FactIndex);
+
+	UFUNCTION(BlueprintNativeEvent)
+	void EmptyInterestingFacts();
 		
 };

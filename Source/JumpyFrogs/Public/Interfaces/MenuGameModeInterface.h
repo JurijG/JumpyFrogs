@@ -24,6 +24,6 @@ class JUMPYFROGS_API IMenuGameModeInterface
 public:
 
 	UFUNCTION(BlueprintNativeEvent)
-	void LoadLevel();
+	void LoadMap();
 
 };

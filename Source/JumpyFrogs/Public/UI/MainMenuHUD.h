@@ -136,11 +136,11 @@ protected:
 	int32 DeltaLevel = 0;
 	float FontScale = 1.4f;
 
-	void LoadLevel();
+	void LoadMap();
 	//void LoadTextsAtStart();
 	//void LoadScrOff();
 	//void LoadTheTips();
-	void SaveLanguage();
+	//void SaveLanguage();
 	void UpdateFrogFact();
 
 	UFUNCTION(BlueprintImplementableEvent, category = JumpyFrogsHUD_BP)

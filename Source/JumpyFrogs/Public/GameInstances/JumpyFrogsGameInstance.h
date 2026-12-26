@@ -48,14 +48,13 @@ public:
 		return CurrentLevel;
 	}
 
-	void SetCurrentLevel(const int32 NewLevel)
+	void SetCurrentLevel_Implementation(const int32& NewLevel)
 	{
 		CurrentLevel = NewLevel;
 		if (CurrentLevel == JumpyFrogs::MaxLevelClassic+1) { CurrentLevel = JumpyFrogs::MinLevelTeleporters; }
 		else if (CurrentLevel == JumpyFrogs::MaxLevelTeleporters + 1) { CurrentLevel = JumpyFrogs::MinLevelsWizards; }
 		else if (CurrentLevel == JumpyFrogs::MaxLevelsWizards + 1) { CurrentLevel = JumpyFrogs::MinLevelTeleportedWizards; }
 		else if (CurrentLevel > JumpyFrogs::MaxLevels) { CurrentLevel = JumpyFrogs::MaxLevels; }
-		
 	}
 
 	EGameLanguage GetLanguage_Implementation() const
@@ -111,17 +110,27 @@ public:
 	}*/
 
 #pragma region DataTablesFunctions
-	const FString GetInterestingFact_Implementation(int32 &FactIndex) const
+	
+	void EmptyInterestingFacts_Implementation()
 	{
-		static const FString EmptyString;
+		InterestingFacts.Empty();
+	}
+
+	FString GetInterestingFact_Implementation(int32& FactIndex)
+	{		
 		if (InterestingFacts.IsEmpty())
 		{
-			FactIndex = INDEX_NONE;
-			return EmptyString;
+			LoadInterestingFacts();
+			static const FString EmptyString;
+			if (InterestingFacts.IsEmpty())
+			{
+				FactIndex = INDEX_NONE;
+				return EmptyString;
+			}
+			
 		}
 		FactIndex = FMath::Clamp(FactIndex, 0, InterestingFacts.Num() - 1);
 		return InterestingFacts[FactIndex];
-
 		//check(!InterestingFacts.IsEmpty());
 		//FactIndex = FMath::Clamp(FactIndex, 0, InterestingFacts.Num() - 1);
 		//check(InterestingFacts.IsValidIndex(FactIndex));
@@ -197,7 +206,7 @@ private:
 	TObjectPtr<UJumpyFrogsSaveGame> CurrentSaveGame;
 
 	UFUNCTION()
-	bool LoadPlayerData_Implementation();
+	bool LoadSavedData_Implementation();
 	UFUNCTION()
 	void SavePlayerData();
 
@@ -227,10 +236,11 @@ private:
 	bool IsLevelUnlocked_Implementation(const int32 Level) const;
 
 	void SetLevelUnlocked_Implementation(const int32 Level);
+
 	int32 GetLevelHighScore_Implementation(const int32 Level) const;
 
 	void LoadStarLimits();
-	void LoadTheTips();
+	void LoadInterestingFacts();
 
 	void LoadScreenTexts();
 	void LoadTextsAtStart();

@@ -3,7 +3,7 @@
 #include "GameModes/JumpyFrogsGameMode.h"
 //#include "Pawns/PlayerPawn.h"
 //#include "Controllers/GameplayPlayerController.h"
-//#include "UI/JumpyFrogsHUD.h"
+//#include "UI/GameplayHUD.h"
 //#include "UObject/ConstructorHelpers.h"
 //
 //#include "Actors/Frog.h"

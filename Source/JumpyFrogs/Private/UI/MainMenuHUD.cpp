@@ -1470,8 +1470,17 @@ void AMainMenuHUD::NotifyHitBoxClick(FName BoxName)
 			if (GEngine && GEngine->GameViewport && FrogFactsContainer.IsValid())
 			{
 				GEngine->GameViewport->RemoveViewportWidgetContent(FrogFactsContainer.ToSharedRef());
+				
+
 				FrogFactsContainer.Reset();
 				FrogFactsWidget.Reset(); // optional, also release the SFrogFacts shared pointer
+			}
+			if (UObject* GI = (UObject*)GetWorld()->GetGameInstance())
+			{
+				if (GI->Implements<UJumpyFrogsGameInstanceInterface>())
+				{
+					IJumpyFrogsGameInstanceInterface::Execute_EmptyInterestingFacts(GI);
+				}
 			}
 		}
 	}
@@ -1488,7 +1497,7 @@ void AMainMenuHUD::NotifyHitBoxClick(FName BoxName)
 			else if (Lev > 0 && Lev < 13)
 			{
 				CurrentLevel = Lev + DeltaLevel;
-				LoadLevel();
+				LoadMap();
 			}
 			else if (BoxName == FName("NextPage"))
 			{
@@ -1506,7 +1515,7 @@ void AMainMenuHUD::NotifyHitBoxClick(FName BoxName)
 			else if (Lev > 12 && Lev < 25)
 			{
 				CurrentLevel = Lev + DeltaLevel;
-				LoadLevel();
+				LoadMap();
 			}
 			else if (BoxName == FName("NextPage"))
 			{
@@ -1528,7 +1537,7 @@ void AMainMenuHUD::NotifyHitBoxClick(FName BoxName)
 			else if (Lev > 24 && Lev < 37)
 			{
 				CurrentLevel = Lev + DeltaLevel;
-				LoadLevel();
+				LoadMap();
 			}
 			else if (BoxName == FName("NextPage"))
 			{
@@ -1551,7 +1560,7 @@ void AMainMenuHUD::NotifyHitBoxClick(FName BoxName)
 			{
 				CurrentLevel = Lev + DeltaLevel;
 				//SaveVarsBeforeMapLoad();
-				LoadLevel();
+				LoadMap();
 			}
 			else if (BoxName == FName("PrevPage"))
 			{
@@ -1633,9 +1642,6 @@ void AMainMenuHUD::UpdateFrogFact()
 				
 				FrogFactsWidget->SetFactText(FText::FromString(IJumpyFrogsGameInstanceInterface::Execute_GetInterestingFact(GI, FactIndex)), FText::FromString(FString::FromInt(FactIndex + 1) + "/" + FString::FromInt(InterestingFactsNum)), IJumpyFrogsGameInstanceInterface::Execute_IsLanguageChinese(GI));
 				UE_LOG(LogTemp, Warning, TEXT("Displayed Frog Fact Updated."));
-				
-
-
 				//FrogFactsWidget->SetFactText(LOCTEXT("NewFact", "Here is a new frog fact!"));
 			}
 		}
@@ -1647,15 +1653,24 @@ void AMainMenuHUD::UpdateFrogFact()
 	}
 }
 
-void AMainMenuHUD::LoadLevel()
+void AMainMenuHUD::LoadMap()
 {
-	if (UObject* GM = (UObject*)GetWorld()->GetAuthGameMode())
+	if (UObject* GI = (UObject*)GetWorld()->GetGameInstance())
 	{
-		if (GM->Implements<UMenuGameModeInterface>())
+		if (GI->Implements<UJumpyFrogsGameInstanceInterface>())
 		{
-			IMenuGameModeInterface::Execute_LoadLevel(GM);
+			IJumpyFrogsGameInstanceInterface::Execute_SetCurrentLevel(GI, CurrentLevel);
+
+			if (UObject* GM = (UObject*)GetWorld()->GetAuthGameMode())
+			{
+				if (GM->Implements<UMenuGameModeInterface>())
+				{
+					IMenuGameModeInterface::Execute_LoadMap(GM);
+				}
+			}
 		}
 	}
+
 }
 void AMainMenuHUD::TurnSoundOnOff()
 {
@@ -1676,14 +1691,14 @@ void AMainMenuHUD::TurnSoundOnOff()
 
 #pragma region StuffToImplementTODO
 //
-//void AJumpyFrogsHUD::SavePurchase()
+//void AGameplayHUD::SavePurchase()
 //{
 //	if (UObject* GM = (UObject*)GetWorld()->GetAuthGameMode())
 //	{
-//		if (GM->Implements<UGameModeInterface>())
+//		if (GM->Implements<UGameplayGameModeInterface>())
 //		{
 //			//GameModeReference->PlayerLocation.Y = 777.7f; //TODO: check this 777.7 location shit when saving, its used to chech in app purchases 
-//			if (IGameModeInterface::Execute_SaveGameDataToFile(GM))
+//			if (IGameplayGameModeInterface::Execute_SaveGameDataToFile(GM))
 //			{
 //				bDrawPleaseWait = false;
 //				bDrawThankYou = true;
@@ -1702,14 +1717,14 @@ void AMainMenuHUD::TurnSoundOnOff()
 //	//UndoFrGgAnlytcs::]RecordGoogleScreen("Purchase Completed from level: " + FString::FromInt(GameModeReference->CurrentLevel) + "and Language: " + FString::FromInt(SelLang));
 //}
 //
-//void AJumpyFrogsHUD::SaveRestoredPurchase()
+//void AGameplayHUD::SaveRestoredPurchase()
 //{
 //	if (UObject* GM = (UObject*)GetWorld()->GetAuthGameMode())
 //	{
-//		if (GM->Implements<UGameModeInterface>())
+//		if (GM->Implements<UGameplayGameModeInterface>())
 //		{
 //			//GameModeReference->PlayerLocation.Y = 777.7f; //TODO: check this 777.7 location shit when saving, its used to chech in app purchases 
-//			if (IGameModeInterface::Execute_SaveGameDataToFile(GM))
+//			if (IGameplayGameModeInterface::Execute_SaveGameDataToFile(GM))
 //			{
 //				bDrawPleaseWait = false;
 //				bDrawRestoreSuccessful = true;
@@ -1722,18 +1737,18 @@ void AMainMenuHUD::TurnSoundOnOff()
 //		}
 //	}
 //}
-//void AJumpyFrogsHUD::PurchaseFailed()
+//void AGameplayHUD::PurchaseFailed()
 //{
 //	bDrawPleaseWait = false;
 //	bDrawPurchaseFailed = true;
 //}
-//void AJumpyFrogsHUD::RestoreFailed(FText OutMessage)
+//void AGameplayHUD::RestoreFailed(FText OutMessage)
 //{
 //	bDrawPleaseWait = false;
 //	bDrawRestoreFailed = true;
 //}
 //
-//void AJumpyFrogsHUD::ReturnPriceInfo(FString PriceLocalized)
+//void AGameplayHUD::ReturnPriceInfo(FString PriceLocalized)
 //{
 //	Price = PriceLocalized;
 //}

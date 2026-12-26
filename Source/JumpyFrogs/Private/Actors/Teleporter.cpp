@@ -9,7 +9,7 @@
 #include "Materials/Material.h"
 #include "Materials/MaterialInstance.h"
 #include "Materials/MaterialInterface.h"
-#include "Interfaces/GameModeInterface.h"
+#include "Interfaces/GameplayGameModeInterface.h"
 
 #include "NiagaraComponent.h"
 #include "NiagaraFunctionLibrary.h"
@@ -291,10 +291,10 @@ FVector ATeleporter::GetEndLocation_Implementation() const
 	//..[]..//uncomment31fs:GEngine->AddOnScreenDebugMessage(-1, 2.f, FColor::Yellow, TEXT("Teleporter clicked in C++"));
 	//if (UObject* GM = (UObject*)GetWorld()->GetAuthGameMode())
 	//{
-	//	if (GM->Implements<UGameModeInterface>())
+	//	if (GM->Implements<UGameplayGameModeInterface>())
 	//	{
 	//		//GameModeReference->PlayerLocation.Y = 777.7f; //TODO: check this 777.7 location shit when saving, its used to chech in app purchases 
-	//		if (IGameModeInterface::Execute_(GM))
+	//		if (IGameplayGameModeInterface::Execute_(GM))
 	//		{
 	//			UE_LOG(LogTemp, Warning, TEXT("SavePurchase GAME DATA SAVED, all is ok."));
 	//		}

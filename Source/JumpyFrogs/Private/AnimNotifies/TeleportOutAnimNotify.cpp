@@ -3,7 +3,7 @@
 
 #include "AnimNotifies/TeleportOutAnimNotify.h"
 #include "Interfaces/FrogInterface.h"
-#include "Interfaces/GameModeInterface.h"
+#include "Interfaces/GameplayGameModeInterface.h"
 #include "GameFramework/Actor.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Animation/AnimSequenceBase.h"
